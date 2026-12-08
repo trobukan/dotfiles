@@ -10,7 +10,6 @@ export SUDO_EDITOR=$(which nvim)
 export PATH=$PATH:$HOME/.cargo/bin
 export PATH=$PATH:$HOME/go/bin
 export PATH=$PATH:$HOME/.local/bin
-export PATH="/home/trobukan/.usagi/bin:$PATH"
 
 export PNPM_HOME="$HOME/.local/share/pnpm"
 [[ ":$PATH:" != *":$PNPM_HOME:"* ]] && export PATH="$PNPM_HOME:$PATH"
