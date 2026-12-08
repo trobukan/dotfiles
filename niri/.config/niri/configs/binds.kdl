@@ -3,8 +3,7 @@ binds {
     MOD+RETURN repeat=false {spawn-sh "kitty"; }
     MOD+SPACE repeat=false {spawn-sh "fuzzel"; }
     MOD+B repeat=false {spawn-sh "librewolf"; }
-    MOD+P {spawn-sh "kitty ncpamixer"; }
-    MOD+E {spawn-sh "kitty --app-id=yazi yazi"; }
+    MOD+P {spawn-sh "kitty --app=id=audio ncpamixer"; }
 
     // Audio
     MOD+UP allow-when-locked=true {spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }

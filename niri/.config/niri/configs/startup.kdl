@@ -3,5 +3,3 @@ spawn-at-startup "awww img ~/wallpapers/default.png"
 
 spawn-at-startup "pipewire"
 
-// spawn-at-startup "wireplumber"
-// spawn-at-startup "pipewire-pulse"

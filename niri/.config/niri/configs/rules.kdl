@@ -5,7 +5,6 @@ window-rule {
     draw-border-with-background false
 }
 
-
 window-rule {
 	match is-active=false
 	opacity 0.96
@@ -27,6 +26,18 @@ window-rule {
 // Launcher
 window-rule {
     match app-id="launcher"
+    default-column-width {
+        proportion 0.5
+    }
+    default-window-height {
+        proportion 0.5
+    }
+    open-floating true
+}
+
+// Audio
+window-rule {
+	match app-id="audio"
     default-column-width {
         proportion 0.5
     }
