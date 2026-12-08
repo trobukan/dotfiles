@@ -4,8 +4,8 @@ export HISTCONTROL=ignoreboth
 export HISTSIZE=10000
 export HISTFILESIZE=20000
 
-export EDITOR=$(which nvim)
-export SUDO_EDITOR=$(which nvim)
+export EDITOR=nvim
+export SUDO_EDITOR=nvim
 
 export PATH=$PATH:$HOME/.cargo/bin
 export PATH=$PATH:$HOME/go/bin
