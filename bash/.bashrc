@@ -4,7 +4,6 @@ export HISTCONTROL=ignoreboth
 export HISTSIZE=10000
 export HISTFILESIZE=20000
 
-export TERM=xterm
 export EDITOR=$(which nvim)
 export SUDO_EDITOR=$(which nvim)
 
