@@ -2,7 +2,7 @@ input {
     keyboard {
         xkb {
             layout "us, latam"
- 						options "grp:lctrl_lwin_toggle"
+ 						options "grp:shifts_toggle"
         }
         numlock
     }
