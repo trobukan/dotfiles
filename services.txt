@@ -1,0 +1,11 @@
+agetty-tty1
+agetty-tty2
+chronyd
+dbus
+dhcpcd
+elogind
+polkitd
+sshd
+tailscaled
+udevd
+wpa_supplicant
