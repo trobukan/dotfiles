@@ -21,3 +21,6 @@ alias niri-session='dbus-run-session niri --session'
 
 eval "$(starship init bash)"
 eval "$(zoxide init --cmd cd bash)"
+
+# opencode
+export PATH=/home/trobukan/.opencode/bin:$PATH
