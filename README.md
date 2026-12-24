@@ -48,9 +48,9 @@ sudo rm /var/service/<service>
 Secrets are encrypted with [age](https://github.com/FiloSottile/age). The age private key is kept at `~/.config/age/keys.txt` (outside the repository); `secrets/secrets.age` is safe to commit.
 
 ```bash
-./scripts/secrets.sh init   # create the age key if needed
-./scripts/secrets.sh edit   # decrypt, edit, and re-encrypt secrets/secrets.age
-./scripts/secrets.sh show   # print the decrypted secrets
+./scripts/secrets.sh init
+./scripts/secrets.sh edit
+./scripts/secrets.sh show
 ```
 Store shell-compatible lines (for example `export API_KEY=...`) and load them with:
 ```bash

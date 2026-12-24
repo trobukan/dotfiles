@@ -16,10 +16,8 @@ else
   exit 1
 fi
 
-# Base tools required by the bootstrap and secrets helper.
 $SUDO xbps-install -Sy git stow age
 
-# Install manually installed system packages.
 if [[ -f packages.txt ]]; then
   mapfile -t packages < <(awk 'NF && $1 !~ /^#/' packages.txt)
   if ((${#packages[@]} > 0)); then
@@ -29,7 +27,6 @@ else
   printf 'warning: packages.txt not found, skipping package installation\n' >&2
 fi
 
-# Enable runit services.
 if [[ -f services.txt ]]; then
   if [[ -d /var/service ]]; then
     mapfile -t services < <(awk 'NF && $1 !~ /^#/' services.txt)
@@ -51,7 +48,6 @@ else
   printf 'warning: services.txt not found, skipping service setup\n' >&2
 fi
 
-# Stow every package directory except helper/secret directories.
 shopt -s nullglob
 for pkg_dir in */; do
   pkg="${pkg_dir%/}"
