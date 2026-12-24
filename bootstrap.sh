@@ -16,7 +16,7 @@ else
   exit 1
 fi
 
-$SUDO xbps-install -Sy git stow age
+$SUDO xbps-install -Sy git stow
 
 if [[ -f packages.txt ]]; then
   mapfile -t packages < <(awk 'NF && $1 !~ /^#/' packages.txt)
@@ -30,10 +30,5 @@ fi
 shopt -s nullglob
 for pkg_dir in */; do
   pkg="${pkg_dir%/}"
-  case "$pkg" in
-    scripts|secrets) continue ;;
-  esac
   stow --restow --target="$HOME" "$pkg"
 done
-
-printf 'Done. Run scripts/secrets.sh init if you need encrypted secrets.\n'

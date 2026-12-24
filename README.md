@@ -4,7 +4,7 @@ These are my personal dotfiles for Void Linux, managed with [GNU Stow](https://w
 Included packages: `bash`, `fuzzel`, `kitty`, `niri`, `nvim`, `starship`.
 
 ## Requirements
-Void Linux with `xbps-install`, `git`, `stow`, `age`, and `sudo`. The bootstrap script installs missing base tools.
+Void Linux with `xbps-install`, `git`, `stow`, and `sudo`. The bootstrap script installs missing base tools.
 
 ## Installation
 1. Clone this repository into your `$HOME` directory:
@@ -17,7 +17,7 @@ cd ~/dotfiles
 ./bootstrap.sh
 ```
 The bootstrap script:
-- installs base tools (`git`, `stow`, `age`)
+- installs base tools (`git`, `stow`)
 - installs the packages listed in `packages.txt` with `xbps-install`
 - restows every package directory into `$HOME` with `stow --restow`
 
@@ -36,17 +36,3 @@ stow -D <package>
 ```bash
 xbps-query -m | while IFS= read -r pkg; do xbps-uhelper getpkgname "$pkg"; done | sort -u > packages.txt
 ```
-
-## Secrets
-Secrets are encrypted with [age](https://github.com/FiloSottile/age). The age private key is kept at `~/.config/age/keys.txt` (outside the repository); `secrets/secrets.age` is safe to commit.
-
-```bash
-./scripts/secrets.sh init
-./scripts/secrets.sh edit
-./scripts/secrets.sh show
-```
-Store shell-compatible lines (for example `export API_KEY=...`) and load them with:
-```bash
-eval "$(./scripts/secrets.sh show)"
-```
-Back up the age key separately; without it the encrypted secrets cannot be recovered.
