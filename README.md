@@ -19,7 +19,6 @@ cd ~/dotfiles
 The bootstrap script:
 - installs base tools (`git`, `stow`, `age`)
 - installs the packages listed in `packages.txt` with `xbps-install`
-- enables the runit services listed in `services.txt` by symlinking them into `/var/service`
 - restows every package directory into `$HOME` with `stow --restow`
 
 ## Manual Stow usage
@@ -36,12 +35,6 @@ stow -D <package>
 `packages.txt` contains manually installed XBPS packages without version numbers. Regenerate it with:
 ```bash
 xbps-query -m | while IFS= read -r pkg; do xbps-uhelper getpkgname "$pkg"; done | sort -u > packages.txt
-```
-
-## Runit services
-`services.txt` lists the runit services enabled on this system. Disable a service by removing its symlink:
-```bash
-sudo rm /var/service/<service>
 ```
 
 ## Secrets
