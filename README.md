@@ -40,7 +40,49 @@ Providing any profile replaces the default selection. Every selection includes `
 - Bash reads `~/.bashrc.local` for machine-specific overrides.
 - Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
 - Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.
-- Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers and formatters with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
+- Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers, formatters, Delve and CodeLLDB with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
+
+## Neovim
+
+Press **Space** and pause for the shortcut menu. The pairs below follow Space.
+
+| Keys | Actions, in order |
+| --- | --- |
+| `ff` `fg` `fw` `fb` | Files, live grep, word under cursor, buffers |
+| `fr` `fd` `fs` `fk` | Recent files, diagnostics, document symbols, keymaps |
+| `gg` `gd` `gb` `gl` | LazyGit, diff overlay, blame, commits |
+| `gs` `gr` | Stage or reset the current hunk. Navigate with `[h` and `]h`. |
+| `ca` `cr` `cf` `ci` `cw` | Code actions, rename, format, inlay hints, trim trailing spaces |
+| `rr` `rf` `rt` `rb` `rl` | Run, run file, test, build, repeat last command |
+| `ss` `sr` `sl` | Save, restore or list sessions (keyed by working directory) |
+| `du` `dt` | Toggle debug panels, stop debugging |
+| `bd` | Close buffer while keeping the window layout |
+
+Use `Alt+h/j/k/l` to move lines or selections, `sa`/`sd`/`sr` to add/delete/replace surroundings, and `Ctrl+/` to toggle the terminal or hide the active floating task. With an attached language server, use `gd`, `gD`, `gi`, `grr` and `K` for definitions, declarations, implementations, references and hover.
+
+The runner saves the current file before starting a task. Explicit `run`, `test` and `build` Makefile targets take priority; build falls back to the default Make target. Otherwise it uses Go, Cargo, Python, Lua or a single-file compiler for C, C++, Rust or `.s`/`.S`. For NASM and custom build systems, provide Make targets. A running task is reopened instead of starting a second one. Stop it with `Ctrl+C`.
+
+Debug with `F5` (start/continue), `F9` (breakpoint), `F10` (over), `F11` (into) and `Shift+F11` (out). Go offers package and test launches. For C, C++ or Rust, build with debug symbols and select the executable when prompted.
+
+## Kitty
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl+Shift+Enter` / `Ctrl+Shift+-` | Split right / below in the current directory |
+| `Ctrl+Alt+h/j/k/l` | Focus a neighboring pane |
+| `Ctrl+Shift+Z` | Toggle a maximized pane |
+| `Ctrl+Shift+H` | Open history in Neovim (`/` to search, `q` to close) |
+| `Ctrl+Shift+Up/Down` | Previous / next prompt |
+| `Ctrl+Shift+U` | Select a URL to open |
+| `Ctrl+Shift+P` then `f` / `l` | Paste a path / line |
+| `Ctrl+Alt+-` / `Ctrl+Alt+U` | Decrease font size / enter Unicode |
+
+Run from a project directory. The first layout opens Neovim, two shells and LazyGit. The Go layout immediately runs project code and tests, so use it only in trusted projects.
+
+```bash
+kitty --session ~/.config/kitty/sessions/project.conf
+kitty --session ~/.config/kitty/sessions/go.conf
+```
 
 ## Maintain links
 
