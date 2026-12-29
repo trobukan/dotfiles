@@ -27,6 +27,9 @@ add({ source = "neovim/nvim-lspconfig" })
 add({ source = "stevearc/conform.nvim" })
 add({ source = "mason-org/mason.nvim" })
 add({ source = "ingur/floatty.nvim" })
+add({ source = "mfussenegger/nvim-dap" })
+add({ source = "nvim-neotest/nvim-nio" })
+add({ source = "rcarriga/nvim-dap-ui" })
 add({ source = "romus204/tree-sitter-manager.nvim" })
 
 add({ source = "romus204/go-tagger.nvim" })
@@ -52,6 +55,8 @@ vim.api.nvim_create_user_command("InstallTools", function()
 		biome = "biome",
 		["clang-format"] = "clang-format",
 		clangd = "clangd",
+		codelldb = "codelldb",
+		dlv = "delve",
 		gofumpt = "gofumpt",
 		goimports = "goimports",
 		gopls = "gopls",
@@ -86,6 +91,7 @@ require("tree-sitter-manager").setup({
 
 require("plugins.lsp")
 require("plugins.conform")
+require("plugins.debugger")
 
 return {
 	floatty = require("floatty").setup({
