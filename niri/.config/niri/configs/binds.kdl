@@ -2,7 +2,7 @@ binds {
     // Applications
     MOD+RETURN repeat=false {spawn-sh "kitty"; }
     MOD+SPACE repeat=false {spawn-sh "fuzzel"; }
-    MOD+B repeat=false {spawn-sh "librewolf"; }
+    MOD+B repeat=false {spawn-sh "if command -v librewolf >/dev/null; then exec librewolf; else exec firefox; fi"; }
     MOD+P {spawn-sh "kitty --app=id=audio ncpamixer"; }
 
     // Audio
@@ -62,7 +62,6 @@ binds {
     MOD+SHIFT+F { fullscreen-window; }
 
     Print { screenshot; }
-    CTRL+SHIFT+1 { screenshot; }
     CTRL+SHIFT+2 { screenshot-screen; }
     CTRL+SHIFT+3 { screenshot-window; }
 
