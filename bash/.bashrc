@@ -1,4 +1,6 @@
-#!/usr/bin/env bash
+[[ $- == *i* ]] || return
+
+shopt -s histappend checkwinsize globstar
 
 export HISTCONTROL=ignoreboth
 export HISTSIZE=10000
@@ -7,20 +9,23 @@ export HISTFILESIZE=20000
 export EDITOR=nvim
 export SUDO_EDITOR=nvim
 
-export PATH=$PATH:$HOME/.cargo/bin
-export PATH=$PATH:$HOME/go/bin
-export PATH=$PATH:$HOME/.local/bin
-
-export PNPM_HOME="$HOME/.local/share/pnpm"
-[[ ":$PATH:" != *":$PNPM_HOME:"* ]] && export PATH="$PNPM_HOME:$PATH"
+for dir in "$HOME"/{.cargo/bin,go/bin,.local/bin}; do
+  [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$PATH:$dir"
+done
+for dir in "$HOME"/{.blood,.opencode,.kilo}/bin; do
+  [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$dir:$PATH"
+done
+unset dir
+export PATH
 
 alias ls='ls --color=auto'
 alias vim='nvim'
 alias vi='nvim'
 alias niri-session='dbus-run-session niri --session'
 
-eval "$(starship init bash)"
-eval "$(zoxide init --cmd cd bash)"
+command -v starship >/dev/null && eval "$(starship init bash)"
+command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd bash)"
 
-# opencode
-export PATH=/home/trobukan/.opencode/bin:$PATH
+if [[ -r ~/.bashrc.local ]]; then
+  source ~/.bashrc.local
+fi
