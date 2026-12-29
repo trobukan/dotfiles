@@ -1,38 +1,53 @@
-## Dotfiles Setup
-These are my personal dotfiles for Void Linux, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+# Dotfiles for Void Linux
 
-Included packages: `bash`, `fuzzel`, `kitty`, `niri`, `nvim`, `starship`.
+Personal Bash, Neovim, Starship, Fuzzel, Kitty and Niri configuration managed with GNU Stow.
 
-## Requirements
-Void Linux with `xbps-install`, `git`, `stow`, and `sudo`. The bootstrap script installs missing base tools.
+## Install
 
-## Installation
-1. Clone this repository into your `$HOME` directory:
+Start with a working Void system, Git and Bash. Run as a regular user. Package installation uses `sudo` and `xbps-install`. The preview and links-only modes require GNU Stow to be installed already.
+
 ```bash
-git clone git@github.com:trobukan/dotfiles.git ~/dotfiles
-```
-2. Change into the dotfiles directory and run the bootstrap script:
-```bash
+git clone https://github.com/trobukan/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+./bootstrap.sh --dry-run
 ./bootstrap.sh
 ```
-The bootstrap script:
-- installs base tools (`git`, `stow`)
-- installs the packages listed in `packages.txt` with `xbps-install`
-- restows every package directory into `$HOME` with `stow --restow`
 
-## Manual Stow usage
-Restow a package after adding or removing files:
+The default installs `base` and `desktop` and links all six modules. The script checks for conflicts before installing profile packages. If Stow itself is missing, a regular install installs it first. Back up conflicting files yourself and rerun the preview. `--dry-run` simulates Stow and prints package commands; it does not resolve dependencies or run sudo.
+
 ```bash
-stow -R <package>
-```
-Remove a package's symlinks from `$HOME`:
-```bash
-stow -D <package>
+./bootstrap.sh --dotfiles-only                      # link all modules, skip XBPS
+./bootstrap.sh --profile base                      # terminal environment only
+./bootstrap.sh --profile desktop --profile dev     # desktop and development
+./bootstrap.sh --profile desktop --profile gaming --dry-run
 ```
 
-## Updating the package list
-`packages.txt` contains manually installed XBPS packages without version numbers. Regenerate it with:
+Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty and Niri links. Existing links for unselected modules are left alone.
+
+| Profile | Contents |
+| --- | --- |
+| `base` | Bash, Neovim, Starship and CLI tools |
+| `desktop` | Niri, Kitty, Fuzzel, Firefox, fonts and audio |
+| `dev` | Compilers, language tools, Docker and PostgreSQL |
+| `optional` | Creative applications, extra utilities, editors and JDKs |
+| `gaming` | Steam, Prism Launcher and 32-bit libraries |
+| `nvidia` | Proprietary NVIDIA driver and 32-bit libraries |
+
+`gaming` and `nvidia` enable nonfree and multilib repositories before installing packages. Use them only on compatible x86_64 glibc systems. Review `packages/*.txt` before installing. Keep one package per line; comments start with `#`. Removing a line never uninstalls software. Configure boot, storage, system services and hardware separately. Discord and LibreWolf require separate installation on this setup.
+
+## Local settings
+
+- Bash reads `~/.bashrc.local` for machine-specific overrides.
+- Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
+- Kitty includes its palette and Nerd Font mappings directly in `kitty.conf`.
+- Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers and formatters with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
+
+## Maintain links
+
+From the repository root:
+
 ```bash
-xbps-query -m | while IFS= read -r pkg; do xbps-uhelper getpkgname "$pkg"; done | sort -u > packages.txt
+stow -nRv -t "$HOME" nvim  # preview
+stow -R -t "$HOME" nvim   # restow
+stow -D -t "$HOME" nvim   # unlink
 ```
