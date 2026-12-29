@@ -7,6 +7,16 @@ require("mini.icons").setup({
 })
 require("mini.pairs").setup({})
 require("mini.pick").setup({})
+require("mini.extra").setup()
+require("mini.ai").setup()
+require("mini.surround").setup()
+require("mini.move").setup()
+require("mini.bufremove").setup()
+require("mini.bracketed").setup()
+require("mini.trailspace").setup()
+require("mini.sessions").setup({ file = "" })
+require("mini.git").setup()
+require("mini.diff").setup({ view = { style = "sign" } })
 
 local hipatterns = require("mini.hipatterns")
 hipatterns.setup({
@@ -50,6 +60,12 @@ miniclue.setup({
 	},
 
 	clues = {
+		{ mode = "n", keys = "<Leader>f", desc = "+Find" },
+		{ mode = "n", keys = "<Leader>g", desc = "+Git" },
+		{ mode = "n", keys = "<Leader>c", desc = "+Code" },
+		{ mode = "n", keys = "<Leader>r", desc = "+Run" },
+		{ mode = "n", keys = "<Leader>s", desc = "+Sessions" },
+		{ mode = "n", keys = "<Leader>d", desc = "+Debug" },
 		miniclue.gen_clues.square_brackets(),
 		miniclue.gen_clues.builtin_completion(),
 		miniclue.gen_clues.g(),
