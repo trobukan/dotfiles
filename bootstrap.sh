@@ -1,34 +1,86 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
-REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$REPO_DIR"
+usage() {
+  echo "Usage: ./bootstrap.sh [--dry-run] [--dotfiles-only | --profile NAME ...]"
+  echo "Profiles: base, desktop (default), dev, optional, gaming, nvidia"
+}
 
-if [[ ${EUID} -eq 0 ]]; then
-  printf 'error: run this script as your normal user (it uses sudo where needed)\n' >&2
-  exit 1
-fi
-
-if command -v sudo >/dev/null 2>&1; then
-  SUDO=sudo
-else
-  printf 'error: sudo is required to install packages\n' >&2
-  exit 1
-fi
-
-$SUDO xbps-install -Sy git stow
-
-if [[ -f packages.txt ]]; then
-  mapfile -t packages < <(awk 'NF && $1 !~ /^#/' packages.txt)
-  if ((${#packages[@]} > 0)); then
-    $SUDO xbps-install -Sy "${packages[@]}"
-  fi
-else
-  printf 'warning: packages.txt not found, skipping package installation\n' >&2
-fi
-
-shopt -s nullglob
-for pkg_dir in */; do
-  pkg="${pkg_dir%/}"
-  stow --restow --target="$HOME" "$pkg"
+dry_run=false
+links_only=false
+profiles=()
+while (($#)); do
+  case $1 in
+    --dry-run) dry_run=true ;;
+    --dotfiles-only) links_only=true ;;
+    --profile)
+      case ${2:-} in
+        base|desktop|dev|optional|gaming|nvidia) profiles+=("$2"); shift ;;
+        *) usage >&2; exit 2 ;;
+      esac ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+  shift
 done
+
+if $links_only && ((${#profiles[@]})); then
+  usage >&2
+  exit 2
+fi
+if ((EUID == 0)) && ! $dry_run; then
+  echo "Run as your normal user." >&2
+  exit 1
+fi
+
+modules=(bash nvim starship)
+files=(packages/base.txt)
+repos=()
+if $links_only || ((${#profiles[@]} == 0)); then
+  profiles=(desktop)
+fi
+for profile in "${profiles[@]}"; do
+  case $profile in
+    base) continue ;;
+    desktop) modules+=(fuzzel kitty niri) ;;
+    gaming|nvidia)
+      repos=(void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree) ;;
+  esac
+  files+=("packages/$profile.txt")
+done
+
+install_packages() {
+  if $dry_run; then
+    printf 'sudo xbps-install -Sy %s\n' "$*"
+  else
+    sudo xbps-install -Sy "$@"
+  fi
+}
+
+if ! $links_only; then
+  for file in "${files[@]}"; do
+    [[ -s $file ]] || { echo "Missing or empty: $file" >&2; exit 1; }
+  done
+  mapfile -t packages < <(awk 'NF && $1 !~ /^#/ && !seen[$1]++ {print $1}' "${files[@]}")
+fi
+
+if ! command -v stow >/dev/null; then
+  if $links_only || $dry_run; then
+    echo "Install GNU Stow to check symlink conflicts." >&2
+    exit 1
+  fi
+  install_packages stow
+fi
+
+links=(stow --restow --target="$HOME" "${modules[@]}")
+"${links[@]}" --simulate --verbose
+if ! $links_only; then
+  if ((${#repos[@]})); then
+    install_packages "${repos[@]}"
+  fi
+  install_packages "${packages[@]}"
+fi
+if ! $dry_run; then
+  "${links[@]}"
+fi

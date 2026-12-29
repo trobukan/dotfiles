@@ -1,0 +1,12 @@
+MangoHud
+PrismLauncher
+gamemode
+glibc-32bit
+libXinerama-32bit
+libXrender-32bit
+libcurl-32bit
+libdrm-32bit
+libgcc-32bit
+luanti
+steam
+vulkan-loader-32bit
