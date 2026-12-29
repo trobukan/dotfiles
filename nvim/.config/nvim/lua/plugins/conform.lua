@@ -4,15 +4,23 @@ require("conform").setup({
 		go = {
 			"goimports",
 			"gofumpt",
-			"golines",
 		},
 		json = { "biome" },
 		javascript = { "biome" },
 		typescript = { "biome" },
-		c = { "clangd" },
+		c = { "clang-format" },
+		asm = { "asmfmt" },
+	},
+	formatters = {
+		asmfmt = {
+			-- asmfmt only understands Go assembly.
+			condition = function(_, ctx)
+				return ctx.filename:match("%.s$") ~= nil and vim.fs.root(ctx.filename, "go.mod") ~= nil
+			end,
+		},
 	},
 	format_on_save = {
-		timeout_ms = 500,
+		timeout_ms = 1000,
 		lsp_format = "fallback",
 	},
 })
