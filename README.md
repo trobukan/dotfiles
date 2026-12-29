@@ -39,7 +39,7 @@ Providing any profile replaces the default selection. Every selection includes `
 
 - Bash reads `~/.bashrc.local` for machine-specific overrides.
 - Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
-- Kitty includes its palette and Nerd Font mappings directly in `kitty.conf`.
+- Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.
 - Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers and formatters with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
 
 ## Maintain links
