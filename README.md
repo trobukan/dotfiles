@@ -1,6 +1,6 @@
 # Dotfiles for Void Linux
 
-Personal Bash, Git, Neovim, Starship, Fuzzel, Kitty, Mako and Niri configuration managed with GNU Stow.
+Personal Bash, Git, Neovim, Starship, Fuzzel, Kitty, Mako, Niri and Thunar configuration managed with GNU Stow.
 
 ## Install
 
@@ -22,12 +22,14 @@ The default installs `base` and `desktop` and links all modules. The script chec
 ./bootstrap.sh --profile desktop --profile gaming --dry-run
 ```
 
-Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, Mako and Niri links. Existing links for unselected modules are left alone.
+Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, Mako, Niri and Thunar links. Existing links for unselected modules are left alone.
+
+The Thunar module links `~/.config/gtk-3.0/gtk.css` and scopes its styles to Thunar windows. If you already have a custom `gtk.css`, back it up and merge your rules before running Stow.
 
 | Profile | Contents |
 | --- | --- |
 | `base` | Bash, Git, Neovim, Starship and CLI tools |
-| `desktop` | Niri, Kitty, Mako, Fuzzel, Firefox, fonts and audio |
+| `desktop` | Niri, Kitty, Mako, Fuzzel, Thunar, Firefox, fonts and audio |
 | `dev` | Compilers, language tools, GitHub CLI, ShellCheck, Docker and PostgreSQL |
 | `optional` | Creative applications, extra utilities, editors and JDKs |
 | `gaming` | Steam, Prism Launcher and 32-bit libraries |

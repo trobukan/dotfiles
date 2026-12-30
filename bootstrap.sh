@@ -43,7 +43,7 @@ fi
 for profile in "${profiles[@]}"; do
   case $profile in
     base) continue ;;
-    desktop) modules+=(fuzzel kitty mako niri) ;;
+    desktop) modules+=(fuzzel kitty mako niri thunar) ;;
     gaming|nvidia)
       repos=(void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree) ;;
   esac
