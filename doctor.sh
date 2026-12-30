@@ -3,8 +3,8 @@ set -eu
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 case "$*" in
-  ""|--base|--links-only) ;;
-  *) echo "Usage: ./doctor.sh [--base | --links-only]" >&2; exit 2 ;;
+  ""|--base|--dev|--links-only) ;;
+  *) echo "Usage: ./doctor.sh [--base | --dev | --links-only]" >&2; exit 2 ;;
 esac
 
 passed=0 warnings=0 errors=0
@@ -23,12 +23,14 @@ check() {
   fi
 }
 
-modules=(bash nvim starship)
-commands=(stow nvim starship git)
-if [[ ${1:-} != --base ]]; then
-  modules+=(fuzzel kitty mako niri)
-  commands+=(fuzzel kitty mako makoctl niri notify-send wpctl)
-fi
+modules=(bash git nvim starship)
+commands=(stow nvim starship git zoxide fzf rg fd)
+case ${1:-} in
+  --dev) commands+=(go rustc node python3 lua shellcheck gh) ;;
+  ""|--links-only)
+    modules+=(fuzzel kitty mako niri)
+    commands+=(fuzzel kitty mako makoctl niri notify-send wpctl) ;;
+esac
 
 echo "Dotfiles health check"
 if [[ ${1:-} != --links-only ]]; then
@@ -37,7 +39,7 @@ if [[ ${1:-} != --links-only ]]; then
   done
   check error "Bash startup syntax" bash -n bash/.bashrc
   check error "Bootstrap syntax" bash -n bootstrap.sh
-  if [[ ${1:-} != --base ]]; then
+  if [[ $# == 0 ]]; then
     check error "Niri config (run niri validate for details)" niri validate -c niri/.config/niri/config.kdl
     check warn "3270 Nerd Font Mono" grep -Fq '3270 Nerd Font Mono' <<<"$(fc-match -f '%{family}' '3270 Nerd Font Mono' 2>/dev/null || :)"
     check warn "PipeWire connection" timeout 3 pw-cli info 0

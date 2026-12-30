@@ -1,6 +1,6 @@
 # Dotfiles for Void Linux
 
-Personal Bash, Neovim, Starship, Fuzzel, Kitty, Mako and Niri configuration managed with GNU Stow.
+Personal Bash, Git, Neovim, Starship, Fuzzel, Kitty, Mako and Niri configuration managed with GNU Stow.
 
 ## Install
 
@@ -26,9 +26,9 @@ Providing any profile replaces the default selection. Every selection includes `
 
 | Profile | Contents |
 | --- | --- |
-| `base` | Bash, Neovim, Starship and CLI tools |
+| `base` | Bash, Git, Neovim, Starship and CLI tools |
 | `desktop` | Niri, Kitty, Mako, Fuzzel, Firefox, fonts and audio |
-| `dev` | Compilers, language tools, Docker and PostgreSQL |
+| `dev` | Compilers, language tools, GitHub CLI, ShellCheck, Docker and PostgreSQL |
 | `optional` | Creative applications, extra utilities, editors and JDKs |
 | `gaming` | Steam, Prism Launcher and 32-bit libraries |
 | `nvidia` | Proprietary NVIDIA driver and 32-bit libraries |
@@ -39,13 +39,15 @@ Providing any profile replaces the default selection. Every selection includes `
 
 Run `./doctor.sh` after installation. It checks commands, Bash syntax, Niri configuration and the installed files for every Stow module. Session services, the font and the optional wallpaper produce warnings. A missing command, invalid configuration or mismatched file returns a nonzero exit code. The checks do not repair files or install packages.
 
-Use `./doctor.sh --base` for a terminal-only installation or `./doctor.sh --links-only` to check all desktop and base links without a running session.
+Use `./doctor.sh --base` for a terminal-only installation. `./doctor.sh --dev` adds Go, Rust, Node.js, Python, Lua, ShellCheck and GitHub CLI checks to the base checks without requiring a desktop. Use `./doctor.sh --links-only` to check all desktop and base links without a running session.
 
 GitHub Actions runs `bash ci/check.sh` on pushes and pull requests. Run it locally on Linux with Git, ShellCheck, Python 3.11+, Lua (`luac`) and GNU Stow. It checks tracked shell, Lua and TOML files, flags personal home paths, previews the bootstrap profiles and applies the links twice in a temporary home. It does not install Void packages or start a desktop session.
 
 ## Local settings
 
 - Bash reads `~/.bashrc.local` for machine-specific overrides. Interactive shells share history at each prompt. Tab completion ignores case and highlights matches.
+- Fzf provides `Ctrl+R` for history, `Ctrl+T` to insert paths and `Alt+C` to change directories.
+- Git loads shared defaults from `~/.config/git/config`, including fast-forward-only pulls and automatic upstream setup on push. Keep your identity and personal overrides in `~/.gitconfig.local` or an existing `~/.gitconfig`. On a fresh installation, use `git config --file ~/.gitconfig.local user.name "Your Name"` and set `user.email` the same way to keep personal data out of the tracked file.
 - Starship shows the Git branch, working tree status, durations from 3 seconds and nonzero exit codes.
 - Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
 - Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.

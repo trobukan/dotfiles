@@ -34,7 +34,7 @@ if ((EUID == 0)) && ! $dry_run; then
   exit 1
 fi
 
-modules=(bash nvim starship)
+modules=(bash git nvim starship)
 files=(packages/base.txt)
 repos=()
 if $links_only || ((${#profiles[@]} == 0)); then
