@@ -8,6 +8,7 @@ cross-x86_64-w64-mingw32
 docker
 docker-cli
 docker-compose
+github-cli
 go
 libXcursor-devel
 libXi-devel
@@ -26,6 +27,7 @@ postgresql
 postgresql-client
 python
 rust
+shellcheck
 tree-sitter-cli
 tree-sitter-go
 wayland-devel

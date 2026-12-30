@@ -34,6 +34,7 @@ alias niri-session='dbus-run-session niri --session'
 
 command -v starship >/dev/null && eval "$(starship init bash)"
 command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd bash)"
+command -v fzf >/dev/null && eval "$(fzf --bash)"
 
 _sync_history() {
   local status=$?
