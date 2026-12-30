@@ -24,7 +24,16 @@ The default installs `base` and `desktop` and links all modules. The script chec
 
 Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, Mako, Niri and Thunar links. Existing links for unselected modules are left alone.
 
-The Thunar module links `~/.config/gtk-3.0/gtk.css` and scopes its styles to Thunar windows. If you already have a custom `gtk.css`, back it up and merge your rules before running Stow.
+The Thunar module links `~/.config/gtk-3.0/gtk.css`. It styles Thunar windows and popup menus across GTK 3 applications, since detached menus lack a Thunar-specific selector. If you already have a custom `gtk.css`, back it up and merge your rules before running Stow.
+
+The module also installs the optional Olive folder icons. To use them across GTK applications and enable monochrome icons in Thunar's sidebar, run the following in your desktop session:
+
+```bash
+gsettings set org.gnome.desktop.interface icon-theme Olive
+xfconf-query -c thunar -p /misc-symbolic-icons-in-sidepane -n -t bool -s true
+```
+
+The details view uses fixed background stripes for 16 pt text and 38% zoom. Adjust the stripe size and offset in `gtk.css` if you change the row height.
 
 | Profile | Contents |
 | --- | --- |

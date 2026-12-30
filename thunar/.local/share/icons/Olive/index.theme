@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=Olive
+Comment=Carpetas verde oliva
+Inherits=WhiteSur-dark,Adwaita,hicolor
+Directories=scalable/places
+
+[scalable/places]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
