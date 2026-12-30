@@ -26,6 +26,8 @@ mkdir "$HOME/.config"
 ./bootstrap.sh --dry-run --profile desktop --profile dev --profile optional --profile gaming --profile nvidia
 [[ ! -e $HOME/.bashrc ]]
 ./bootstrap.sh --dotfiles-only
+[[ ! -L $HOME/.local && ! -L $HOME/.local/share && ! -L $HOME/.local/share/icons ]]
+[[ ! -L $HOME/.config/gtk-3.0 ]]
 ./doctor.sh --links-only
 ./bootstrap.sh --dotfiles-only
 ./doctor.sh --links-only
