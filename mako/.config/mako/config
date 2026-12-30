@@ -11,6 +11,7 @@ height=150
 margin=16
 padding=10
 max-visible=4
+max-history=30
 
 icons=0
 markup=1
@@ -28,3 +29,19 @@ border-size=2
 border-color=#ed333b
 default-timeout=0
 format=<span color="#ed333b"><b>%s</b></span>\n%b
+
+[category=desktop.audio]
+default-timeout=1500
+history=0
+
+[category=desktop.info]
+height=280
+history=0
+
+[mode=do-not-disturb]
+invisible=1
+
+[category=desktop.mode]
+invisible=0
+history=0
+default-timeout=1500

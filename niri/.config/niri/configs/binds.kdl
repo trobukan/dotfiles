@@ -4,12 +4,20 @@ binds {
     MOD+SPACE repeat=false { spawn "fuzzel"; }
     MOD+B repeat=false {spawn-sh "if command -v librewolf >/dev/null; then exec librewolf; else exec firefox; fi"; }
     MOD+P { spawn "kitty" "--app-id=audio" "ncpamixer"; }
+    MOD+I repeat=false { spawn-sh "bash ~/.config/niri/desktop.sh info"; }
+    MOD+D repeat=false { spawn-sh "bash ~/.config/niri/desktop.sh projects"; }
+    MOD+Escape repeat=false { spawn-sh "bash ~/.config/niri/desktop.sh power"; }
+
+    // Notifications
+    MOD+N { spawn "makoctl" "restore"; }
+    MOD+SHIFT+N repeat=false { spawn "makoctl" "dismiss" "-a"; }
+    MOD+CTRL+N repeat=false { spawn-sh "bash ~/.config/niri/desktop.sh mode"; }
 
     // Audio
-    MOD+UP allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
-    MOD+DOWN allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
-    MOD+LEFT allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    MOD+RIGHT allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    MOD+UP allow-when-locked=true { spawn-sh "bash ~/.config/niri/desktop.sh up"; }
+    MOD+DOWN allow-when-locked=true { spawn-sh "bash ~/.config/niri/desktop.sh down"; }
+    MOD+LEFT repeat=false allow-when-locked=true { spawn-sh "bash ~/.config/niri/desktop.sh mute"; }
+    MOD+RIGHT repeat=false allow-when-locked=true { spawn-sh "bash ~/.config/niri/desktop.sh mic"; }
 
     // Focus column/windows
     MOD+H { focus-column-left; }

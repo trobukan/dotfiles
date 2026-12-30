@@ -38,11 +38,24 @@ Providing any profile replaces the default selection. Every selection includes `
 ## Local settings
 
 - Bash reads `~/.bashrc.local` for machine-specific overrides. Interactive shells share history at each prompt. Tab completion ignores case and highlights matches.
-- Starship shows the current Git branch and working tree status.
+- Starship shows the Git branch, working tree status, durations from 3 seconds and nonzero exit codes.
 - Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
 - Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.
 - Niri starts Mako for desktop notifications. Kitty sends a notification when a command finishes after at least 10 seconds while the terminal is unfocused. Test delivery inside Kitty with `kitten notify "Kitty" "Test"`.
 - Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers, formatters, Delve and CodeLLDB with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
+
+## Niri shortcuts
+
+| Keys | Action |
+| --- | --- |
+| `Mod+Up/Down` | Change volume by 10% with a short Mako indicator (100% cap) |
+| `Mod+Left/Right` | Toggle speaker / microphone mute |
+| `Mod+I` | Show time, CPU, RAM, root disk usage, audio and uptime |
+| `Mod+Esc` | Open the power menu. Suspend, logout, reboot and shutdown all require confirmation. |
+| `Mod+D` | Pick `~/dotfiles` or a Git or Go project up to four levels below `~/Projects` in Fuzzel. Always opens the generic Kitty session. |
+| `Mod+N` | Restore the latest notification |
+| `Mod+Shift+N` | Dismiss all notifications |
+| `Mod+Ctrl+N` | Toggle Do Not Disturb |
 
 ## Neovim
 
