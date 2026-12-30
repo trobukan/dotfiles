@@ -1,4 +1,6 @@
-/* Paleta de kitty/theme.conf, limitada a las ventanas de Thunar. */
+@import url("olive.css");
+
+/* Ajustes específicos de Thunar. */
 window.thunar,
 window.thunar * {
   font-family: "3270 Nerd Font Mono", monospace;

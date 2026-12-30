@@ -1,0 +1,33 @@
+@import url("../gtk-3.0/olive.css");
+
+/* Colores semánticos para aplicaciones basadas en libadwaita. */
+:root {
+  --window-bg-color: #120c0a;
+  --window-fg-color: #e0d7cb;
+  --view-bg-color: #120c0a;
+  --view-fg-color: #e0d7cb;
+  --headerbar-bg-color: #201914;
+  --headerbar-fg-color: #e0d7cb;
+  --sidebar-bg-color: #201914;
+  --sidebar-fg-color: #e0d7cb;
+  --card-bg-color: #201914;
+  --card-fg-color: #e0d7cb;
+  --dialog-bg-color: #201914;
+  --dialog-fg-color: #e0d7cb;
+  --popover-bg-color: #201914;
+  --popover-fg-color: #e0d7cb;
+  --accent-color: #a8b97f;
+  --accent-bg-color: #90a366;
+  --accent-fg-color: #120c0a;
+}
+
+entry:focus-within, searchentry:focus-within {
+  outline: 1px solid #9c968e;
+}
+
+filechooser columnview header button,
+filechooser columnview header button label,
+filechooser treeview header button label {
+  color: #e0d7cb;
+  opacity: 1;
+}
