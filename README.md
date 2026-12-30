@@ -24,14 +24,17 @@ The default installs `base` and `desktop` and links all modules. The script chec
 
 Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, Mako, Niri and Thunar links. Existing links for unselected modules are left alone.
 
-The Thunar module links `~/.config/gtk-3.0/gtk.css`. It styles Thunar windows and popup menus across GTK 3 applications, since detached menus lack a Thunar-specific selector. If you already have a custom `gtk.css`, back it up and merge your rules before running Stow.
+The `thunar` module installs the Olive theme for GTK 3 and GTK 4 applications, including file choosers. Both versions import `~/.config/gtk-3.0/olive.css`. Thunar keeps its own 16 pt layout; other GTK windows use 14 pt. Back up and reconcile any existing `gtk.css` files or GTK 3 `settings.ini` before running Stow.
 
-The module also installs the optional Olive folder icons. To use them across GTK applications and enable monochrome icons in Thunar's sidebar, run the following in your desktop session:
+To request dark mode from desktop portals and compatible apps, select the Olive icons and enable monochrome icons in Thunar's sidebar, run the following in your desktop session:
 
 ```bash
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.interface icon-theme Olive
 xfconf-query -c thunar -p /misc-symbolic-icons-in-sidepane -n -t bool -s true
 ```
+
+Reopen running apps to reload the CSS. If a portal still shows the previous file chooser theme, sign out and back in. Sandboxed apps or apps with their own themes may only honor the dark preference.
 
 The details view uses fixed background stripes for 16 pt text and 38% zoom. Adjust the stripe size and offset in `gtk.css` if you change the row height.
 

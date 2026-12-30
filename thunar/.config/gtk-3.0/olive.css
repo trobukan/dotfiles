@@ -1,0 +1,114 @@
+/* Paleta de Kitty compartida por GTK 3 y GTK 4. */
+window.background, dialog.background, filechooser {
+  font-family: "3270 Nerd Font Mono", monospace;
+  font-size: 14pt;
+  background-color: #120c0a;
+  color: #e0d7cb;
+}
+
+window.background, dialog.background, decoration, headerbar, button, entry, searchentry,
+popover contents, notebook tab, row, scrollbar slider {
+  border-radius: 0;
+}
+
+headerbar, toolbar, actionbar, menubar, statusbar, notebook header,
+popover contents, treeview header button, columnview header button,
+.sidebar, .sidebar list, placessidebar list, filechooser .path-bar {
+  background: #201914;
+  color: #e0d7cb;
+  border-color: #362b24;
+  box-shadow: none;
+}
+
+.view, textview text, list, gridview, columnview, listview, treeview,
+filechooser, filechooser stack, notebook stack {
+  background-color: #120c0a;
+  color: #e0d7cb;
+  border-color: #362b24;
+}
+
+button:not(.flat),
+entry, searchentry, spinbutton {
+  background: #2b221c;
+  color: #e0d7cb;
+  border: 1px solid #473a30;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+entry, searchentry, spinbutton {
+  background: #120c0a;
+}
+
+entry:focus, searchentry:focus, entry.focus, spinbutton:focus {
+  border-color: #9c968e;
+  box-shadow: inset 0 -1px #9c968e;
+}
+
+button:not(.destructive-action):not(.suggested-action):hover,
+button.flat:hover, treeview header button:hover, row:hover,
+menubar menuitem:hover, notebook tab:hover {
+  background: #384230;
+  color: #ffffff;
+}
+
+button:checked:not(.destructive-action), button:active:not(.destructive-action),
+row:selected, row:selected:hover, .view:selected, .view:selected:hover,
+selection, text selection, entry selection {
+  background: #5a6b4f;
+  color: #ffffff;
+}
+
+button.suggested-action:not(:disabled), button.default:not(:disabled) {
+  background: #90a366;
+  color: #120c0a;
+  border-color: #90a366;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button.suggested-action:not(:disabled):hover, button.default:not(:disabled):hover {
+  background: #a8b97f;
+}
+
+button:disabled, entry:disabled, row:disabled, label:disabled {
+  color: #9c968e;
+}
+
+button.suggested-action:disabled {
+  background: #362b24;
+  border-color: #473a30;
+}
+
+button.destructive-action:not(:disabled) {
+  background: #883e35;
+  color: #ffffff;
+  border-color: #ab5e50;
+}
+
+separator, paned > separator {
+  background: #362b24;
+}
+
+scrollbar, scrollbar trough {
+  background: transparent;
+  border-color: transparent;
+}
+
+scrollbar slider {
+  background: #5a6b4f;
+  border-color: transparent;
+}
+
+scrollbar slider:hover, progressbar progress, scale highlight {
+  background: #90a366;
+}
+
+notebook tab:checked {
+  box-shadow: inset 0 -2px #90a366;
+}
+
+rubberband, .rubberband {
+  background: rgba(200, 200, 200, 0.12);
+  border: 1px solid rgba(220, 220, 220, 0.6);
+}

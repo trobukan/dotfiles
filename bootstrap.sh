@@ -84,7 +84,7 @@ fi
 if ! $dry_run; then
   # Mantén los datos compartidos de GTK y otras aplicaciones fuera del repositorio.
   if [[ " ${modules[*]} " == *" thunar "* ]]; then
-    mkdir -p "$HOME/.local/share/icons" "$HOME/.config/gtk-3.0" "$HOME/.config/fontconfig/conf.d"
+    mkdir -p "$HOME/.local/share/icons" "$HOME/.config"/gtk-{3,4}.0 "$HOME/.config/fontconfig/conf.d"
   fi
   "${links[@]}"
 fi
