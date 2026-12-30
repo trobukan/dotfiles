@@ -1,0 +1,141 @@
+/* Sidebery genera una URL distinta en cada perfil. */
+@-moz-document regexp("moz-extension://[a-f0-9-]+/sidebar/sidebar[.]html") {
+  #root[data-pinned-tabs-position] {
+    --frame-bg: #201914 !important;
+    --toolbar-bg: #201914 !important;
+    --frame-el-bg: transparent !important;
+    --tabs-normal-bg: transparent !important;
+    --tabs-normal-fg: #bcb4ab !important;
+    --tabs-activated-bg: transparent !important;
+    --tabs-activated-fg: #ffffff !important;
+    --tabs-discarded-favicon-opacity: 0.45 !important;
+    --tabs-discarded-title-opacity: 1 !important;
+    background-color: #201914 !important;
+  }
+
+  /* Menús de Sidebery: dejar espacio para las etiquetas en paneles estrechos. */
+  #root .CtxMenu {
+    --ctx-menu-bg: #120c0a !important;
+    --ctx-menu-fg: #e0d7cb !important;
+    --ctx-menu-separator: #362b24 !important;
+    --ctx-menu-border-radius: 0px !important;
+    --ctx-menu-opt-border-radius: 0px !important;
+    --ctx-menu-shadow: none !important;
+  }
+
+  #root .CtxMenu .opt:not([data-separator=true]) {
+    height: auto !important;
+    min-height: var(--ctx-menu-text-opt-height);
+  }
+
+  #root .CtxMenu .opt .label {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    mask: none !important;
+    padding-block: 3px;
+  }
+
+  #root .CtxMenu .opt:has(.flag-btn) .label {
+    padding-inline-end: var(--flag-btn-full-width);
+  }
+
+  #root .CtxMenu :is(.opt, .icon-opt):not([data-inactive=true]):is(:hover, [data-selected=true])::before {
+    background: #302721 !important;
+    opacity: 1 !important;
+  }
+
+  #root .Tab[data-audible=true] .audio-icon.-loud {
+    fill: #90a366 !important;
+  }
+
+  #root .Tab[data-muted=true] .audio-icon.-mute,
+  #root .Tab[data-paused=true] .audio-icon.-pause {
+    fill: #9c968e !important;
+  }
+
+  #root .Tab .unread-mark {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 50% !important;
+    background: #e0d7cb !important;
+    inset: auto auto 3px 2px !important;
+    z-index: 21;
+    pointer-events: none;
+  }
+
+  #root .Tab .unread-mark::before {
+    content: none !important;
+  }
+
+  /* Reservar espacio entre el icono y el título para el total de descendientes. */
+  #root .Tab[data-folded=true]:has(.child-count) .t-box {
+    margin-inline-start: 24px !important;
+    width: calc(100% - 24px) !important;
+  }
+
+  #root .Tab[data-folded=true]:has(.child-count) .audio {
+    margin-inline-start: 24px !important;
+  }
+
+  #root .Tab[data-folded=true] .child-count {
+    width: 24px !important;
+    inset: 0 auto auto 16px !important;
+    font: 11px/16px system-ui !important;
+    color: #c3b9ad !important;
+    pointer-events: none;
+  }
+
+  #root .PinnedTabsBar .Tab::before {
+    inset: 0 !important;
+  }
+
+  #root .Tab[data-discarded=true] .fav {
+    filter: grayscale(100%);
+  }
+
+  #root .Tab[data-discarded=true] .title {
+    color: #999188 !important;
+    font-style: italic !important;
+  }
+
+  /* Indicador de pausa independiente de la fuente instalada. */
+  #root .Tab[data-discarded=true] .title::before {
+    content: "";
+    display: inline-block;
+    box-sizing: content-box;
+    width: 3px;
+    height: 10px;
+    border-inline: 3px solid #c3cd9c;
+    margin-inline-end: 6px;
+  }
+
+  #root .Tab .body {
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  /* Extender el fondo por los márgenes sin mover las pestañas anidadas. */
+  #root .Tab:is(:hover, [data-active=true], [data-selected=true])::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--tabs-margin));
+    background: #302721;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  #root .Tab:is([data-active=true], [data-selected=true])::before {
+    background: #120c0a;
+  }
+
+  #root .Tab:is(:hover, [data-active=true], [data-selected=true]) .body::before,
+  #root .Tab .body::after {
+    background: none !important;
+  }
+
+  #root[data-pinned-tabs-position] *, #root[data-pinned-tabs-position] *::before,
+  #root[data-pinned-tabs-position] *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}

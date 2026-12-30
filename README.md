@@ -22,7 +22,7 @@ The default installs `base` and `desktop` and links all modules. The script chec
 ./bootstrap.sh --profile desktop --profile gaming --dry-run
 ```
 
-Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, Mako, Niri and Thunar links. Existing links for unselected modules are left alone.
+Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, LibreWolf, Mako, Niri and Thunar links. Existing links for unselected modules are left alone.
 
 The `thunar` module installs the Olive theme for GTK 3 and GTK 4 applications, including file choosers. Both versions import `~/.config/gtk-3.0/olive.css`. Thunar keeps its own 16 pt layout; other GTK windows use 14 pt. Back up and reconcile any existing `gtk.css` files or GTK 3 `settings.ini` before running Stow.
 
@@ -48,6 +48,12 @@ The details view uses fixed background stripes for 16 pt text and 38% zoom. Adju
 | `nvidia` | Proprietary NVIDIA driver and 32-bit libraries |
 
 `gaming` and `nvidia` enable nonfree and multilib repositories before installing packages. Use them only on compatible x86_64 glibc systems. Review `packages/*.txt` before installing. Keep one package per line; comments start with `#`. Removing a line never uninstalls software. Configure boot, storage, system services and hardware separately. Discord and LibreWolf require separate installation on this setup.
+
+## LibreWolf and Sidebery
+
+Install LibreWolf and Sidebery separately. Enable `toolkit.legacyUserProfileCustomizations.stylesheets` in `about:config`, then run `./bootstrap.sh --dotfiles-only` and restart LibreWolf. The desktop profile links the shared CSS into profiles under `~/.config/librewolf/librewolf/` with Sidebery installed. It preserves existing CSS files; back them up and merge any custom rules before replacing them.
+
+The layout hides the native tabs in favor of Sidebery. It highlights unread tabs, playing or muted audio, discarded tabs and collapsed groups. The user-level Sidebery settings in `~/.librewolf/managed-storage/` enable unread marks and arrange pinned icons at the top. Browser profiles and session data stay outside the repository.
 
 ## Health checks
 

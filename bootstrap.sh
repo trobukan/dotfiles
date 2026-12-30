@@ -43,7 +43,7 @@ fi
 for profile in "${profiles[@]}"; do
   case $profile in
     base) continue ;;
-    desktop) modules+=(fuzzel kitty mako niri thunar) ;;
+    desktop) modules+=(fuzzel kitty librewolf mako niri thunar) ;;
     gaming|nvidia)
       repos=(void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree) ;;
   esac
@@ -86,5 +86,24 @@ if ! $dry_run; then
   if [[ " ${modules[*]} " == *" thunar "* ]]; then
     mkdir -p "$HOME/.local/share/icons" "$HOME/.config"/gtk-{3,4}.0 "$HOME/.config/fontconfig/conf.d"
   fi
+  if [[ " ${modules[*]} " == *" librewolf "* ]]; then
+    mkdir -p "$HOME/.config/librewolf" "$HOME/.librewolf/managed-storage"
+  fi
   "${links[@]}"
+  if [[ " ${modules[*]} " == *" librewolf "* ]]; then
+    # Solo enlazar estilos en perfiles con Sidebery; conservar archivos propios.
+    for profile in "$HOME"/.config/librewolf/librewolf/*; do
+      [[ -f "$profile/extensions/{3c078156-979c-498b-8990-85f7987dd929}.xpi" ]] || continue
+      mkdir -p "$profile/chrome"
+      for css in userChrome.css userContent.css; do
+        source_css="$HOME/.config/librewolf/olive/$css"
+        target_css="$profile/chrome/$css"
+        if [[ ! -e $target_css && ! -L $target_css ]]; then
+          ln -s "$source_css" "$target_css"
+        elif [[ ! $source_css -ef $target_css ]]; then
+          echo "Keeping existing file: $target_css" >&2
+        fi
+      done
+    done
+  fi
 fi
