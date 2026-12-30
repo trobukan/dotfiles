@@ -45,5 +45,6 @@ if [[ ${PROMPT_COMMAND[*]-} != *"_sync_history"* ]]; then
 fi
 
 if [[ -r ~/.bashrc.local ]]; then
+  # shellcheck source=/dev/null
   source ~/.bashrc.local
 fi
