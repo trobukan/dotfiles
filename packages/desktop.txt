@@ -7,6 +7,7 @@ firefox
 fuzzel
 gnome-keyring
 kitty
+mako
 ncpamixer
 nerd-fonts
 niri

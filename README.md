@@ -1,6 +1,6 @@
 # Dotfiles for Void Linux
 
-Personal Bash, Neovim, Starship, Fuzzel, Kitty and Niri configuration managed with GNU Stow.
+Personal Bash, Neovim, Starship, Fuzzel, Kitty, Mako and Niri configuration managed with GNU Stow.
 
 ## Install
 
@@ -13,7 +13,7 @@ cd ~/dotfiles
 ./bootstrap.sh
 ```
 
-The default installs `base` and `desktop` and links all six modules. The script checks for conflicts before installing profile packages. If Stow itself is missing, a regular install installs it first. Back up conflicting files yourself and rerun the preview. `--dry-run` simulates Stow and prints package commands; it does not resolve dependencies or run sudo.
+The default installs `base` and `desktop` and links all modules. The script checks for conflicts before installing profile packages. If Stow itself is missing, a regular install installs it first. Back up conflicting files yourself and rerun the preview. `--dry-run` simulates Stow and prints package commands; it does not resolve dependencies or run sudo.
 
 ```bash
 ./bootstrap.sh --dotfiles-only                      # link all modules, skip XBPS
@@ -22,12 +22,12 @@ The default installs `base` and `desktop` and links all six modules. The script 
 ./bootstrap.sh --profile desktop --profile gaming --dry-run
 ```
 
-Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty and Niri links. Existing links for unselected modules are left alone.
+Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, Mako and Niri links. Existing links for unselected modules are left alone.
 
 | Profile | Contents |
 | --- | --- |
 | `base` | Bash, Neovim, Starship and CLI tools |
-| `desktop` | Niri, Kitty, Fuzzel, Firefox, fonts and audio |
+| `desktop` | Niri, Kitty, Mako, Fuzzel, Firefox, fonts and audio |
 | `dev` | Compilers, language tools, Docker and PostgreSQL |
 | `optional` | Creative applications, extra utilities, editors and JDKs |
 | `gaming` | Steam, Prism Launcher and 32-bit libraries |
@@ -41,6 +41,7 @@ Providing any profile replaces the default selection. Every selection includes `
 - Starship shows the current Git branch and working tree status.
 - Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
 - Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.
+- Niri starts Mako for desktop notifications. Kitty sends a notification when a command finishes after at least 10 seconds while the terminal is unfocused. Test delivery inside Kitty with `kitten notify "Kitty" "Test"`.
 - Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers, formatters, Delve and CodeLLDB with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
 
 ## Neovim
