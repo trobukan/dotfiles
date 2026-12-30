@@ -37,7 +37,8 @@ Providing any profile replaces the default selection. Every selection includes `
 
 ## Local settings
 
-- Bash reads `~/.bashrc.local` for machine-specific overrides.
+- Bash reads `~/.bashrc.local` for machine-specific overrides. Interactive shells share history at each prompt. Tab completion ignores case and highlights matches.
+- Starship shows the current Git branch and working tree status.
 - Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
 - Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.
 - Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers, formatters, Delve and CodeLLDB with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
@@ -54,13 +55,19 @@ Press **Space** and pause for the shortcut menu. The pairs below follow Space.
 | `gs` `gr` | Stage or reset the current hunk. Navigate with `[h` and `]h`. |
 | `ca` `cr` `cf` `ci` `cw` | Code actions, rename, format, inlay hints, trim trailing spaces |
 | `rr` `rf` `rt` `rb` `rl` | Run, run file, test, build, repeat last command |
+| `rs` `ro` | Stop a task, reopen the last task's output |
 | `ss` `sr` `sl` | Save, restore or list sessions (keyed by working directory) |
 | `du` `dt` | Toggle debug panels, stop debugging |
 | `bd` | Close buffer while keeping the window layout |
+| `bb` `bn` `bp` | Alternate, next and previous buffers |
+| `bo` | Close other saved buffers, retaining modified and special buffers |
+| `bv` `bh` | Pick a buffer and press Enter to open it in a vertical or horizontal split |
 
 Use `Alt+h/j/k/l` to move lines or selections, `sa`/`sd`/`sr` to add/delete/replace surroundings, and `Ctrl+/` to toggle the terminal or hide the active floating task. With an attached language server, use `gd`, `gD`, `gi`, `grr` and `K` for definitions, declarations, implementations, references and hover.
 
-The runner saves the current file before starting a task. Explicit `run`, `test` and `build` Makefile targets take priority; build falls back to the default Make target. Otherwise it uses Go, Cargo, Python, Lua or a single-file compiler for C, C++, Rust or `.s`/`.S`. For NASM and custom build systems, provide Make targets. A running task is reopened instead of starting a second one. Stop it with `Ctrl+C`.
+The runner saves the current file before starting a task. Explicit `run`, `test` and `build` Makefile targets take priority; build falls back to the default Make target. Otherwise it uses Go, Cargo, Python, Lua or a single-file compiler for C, C++, Rust or `.s`/`.S`. For NASM and custom build systems, provide Make targets.
+
+Each action has its own terminal per Neovim instance. Start a server with `Space rr`, hide it with `Ctrl+/`, then run tests with `Space rt`. Repeating an active action reopens its terminal. `Space rs` stops the only active task or lets you choose when several are running. `Space ro` shows the last command's output while its terminal buffer exists; hide it with `Ctrl+/` to keep it available.
 
 Debug with `F5` (start/continue), `F9` (breakpoint), `F10` (over), `F11` (into) and `Shift+F11` (out). Go offers package and test launches. For C, C++ or Rust, build with debug symbols and select the executable when prompted.
 
