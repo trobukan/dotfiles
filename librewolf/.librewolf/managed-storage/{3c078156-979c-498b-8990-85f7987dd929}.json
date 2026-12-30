@@ -1,0 +1,12 @@
+{
+  "name": "{3c078156-979c-498b-8990-85f7987dd929}",
+  "description": "Sidebery: indicadores de lectura y pestañas fijadas arriba",
+  "type": "storage",
+  "data": {
+    "settings": {
+      "tabsUnreadMark": true,
+      "pinnedTabsPosition": "top",
+      "pinnedTabsList": false
+    }
+  }
+}

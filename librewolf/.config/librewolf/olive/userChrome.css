@@ -1,0 +1,55 @@
+#TabsToolbar { display: none !important; }
+#sidebar-panel-header { display: none !important; }
+#sidebar-box { padding-inline-start: 0px !important; }
+* { border-radius: 0 !important; }
+
+/* Olive: fondos de la interfaz de LibreWolf. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root {
+    --toolbox-background-color: #201914 !important;
+    --toolbox-background-color-inactive: #201914 !important;
+    --toolbar-background-color: #201914 !important;
+    --sidebar-background-color: #201914 !important;
+  }
+
+  #navigator-toolbox, #nav-bar, #PersonalToolbar, #sidebar-box {
+    background-color: #201914 !important;
+  }
+
+  #sidebar-box, #sidebar, .sidebar-browser-stack, #sidebar-splitter {
+    outline: none !important;
+    border-color: transparent !important;
+    background: #201914 !important;
+  }
+
+  #sidebar-box {
+    padding-block-end: 0 !important;
+  }
+
+  /* Mantener el ajuste de ancho sin dejar una franja junto al panel. */
+  #sidebar-splitter {
+    background: transparent !important;
+    border: none !important;
+    width: 4px !important;
+    margin-inline: -4px 0 !important;
+  }
+
+  #tabbrowser-tabbox[sidebar-panel-open] .browserContainer {
+    border-inline: none !important;
+    outline: none !important;
+  }
+
+  #urlbar > .urlbar-background, #urlbar-background {
+    background-color: #120c0a !important;
+  }
+
+  /* Evitar que la interfaz herede los 14 y 16 pt del tema GTK. */
+  :root, panel, panelview, menupopup, menu, menuitem {
+    font-size: 11pt !important;
+  }
+
+  *, *::before, *::after, panel::part(content), menupopup::part(content) {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}

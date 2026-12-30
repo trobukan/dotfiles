@@ -25,7 +25,14 @@ mkdir "$HOME/.config"
 ./bootstrap.sh --dry-run --profile base
 ./bootstrap.sh --dry-run --profile desktop --profile dev --profile optional --profile gaming --profile nvidia
 [[ ! -e $HOME/.bashrc ]]
+profile="$HOME/.config/librewolf/librewolf/Test Profile"
+mkdir -p "$profile"/{extensions,chrome}
+touch "$profile/extensions/{3c078156-979c-498b-8990-85f7987dd929}.xpi"
+echo '/* Existing CSS */' > "$profile/chrome/userContent.css"
 ./bootstrap.sh --dotfiles-only
+[[ ! -L $HOME/.librewolf && ! -L $HOME/.librewolf/managed-storage ]]
+[[ $profile/chrome/userChrome.css -ef librewolf/.config/librewolf/olive/userChrome.css ]]
+grep -q 'Existing CSS' "$profile/chrome/userContent.css"
 [[ ! -L $HOME/.local && ! -L $HOME/.local/share && ! -L $HOME/.local/share/icons ]]
 [[ ! -L $HOME/.config/gtk-3.0 && ! -L $HOME/.config/gtk-4.0 ]]
 ./doctor.sh --links-only
