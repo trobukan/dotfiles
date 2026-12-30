@@ -38,6 +38,25 @@ leader("fr", "<Cmd>Pick oldfiles<CR>", "Recent files")
 leader("fd", "<Cmd>Pick diagnostic<CR>", "Diagnostics")
 leader("fs", "<Cmd>Pick lsp scope='document_symbol'<CR>", "Document symbols")
 leader("fk", "<Cmd>Pick keymaps<CR>", "Keymaps")
+
+leader("bb", "<Cmd>buffer #<CR>", "Alternate buffer")
+leader("bn", "<Cmd>bnext<CR>", "Next buffer")
+leader("bp", "<Cmd>bprevious<CR>", "Previous buffer")
+leader("bo", function()
+	local current = vim.api.nvim_get_current_buf()
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		local opts = vim.bo[buf]
+		if buf ~= current and opts.buflisted and opts.buftype == "" and not opts.modified then
+			require("mini.bufremove").delete(buf)
+		end
+	end
+end, "Close other saved buffers")
+leader("bv", function()
+	require("mini.pick").builtin.buffers(nil, { mappings = { choose = "", choose_in_vsplit = "<CR>" } })
+end, "Choose buffer in vertical split")
+leader("bh", function()
+	require("mini.pick").builtin.buffers(nil, { mappings = { choose = "", choose_in_split = "<CR>" } })
+end, "Choose buffer in horizontal split")
 leader("bd", function()
 	require("mini.bufremove").delete()
 end, "Delete buffer, keep layout")
@@ -102,6 +121,13 @@ for key, action in pairs({ r = "run", f = "file", t = "test", b = "build", l = "
 		require("config.runner").run(action)
 	end, "Run: " .. action)
 end
+
+leader("rs", function()
+	require("config.runner").stop()
+end, "Stop a running task")
+leader("ro", function()
+	require("config.runner").output()
+end, "Show last task output")
 
 local function session_name()
 	local cwd = vim.fn.getcwd()

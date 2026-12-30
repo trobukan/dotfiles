@@ -52,22 +52,77 @@ function M.resolve(action, file, ft)
 end
 
 local terminal = require("floatty").setup({
-	id = 1,
 	window = { title = " Run " },
 	on_open = function(config, buf)
-		vim.keymap.set({ "n", "t" }, "<C-/>", config.toggle, { buffer = buf })
+		local id = config.id
+		vim.keymap.set({ "n", "t" }, "<C-/>", function()
+			config.toggle({ id = id })
+		end, { buffer = buf })
 	end,
 })
 
-function M.run(action)
-	local term = terminal.terms[1]
-	if term and vim.api.nvim_buf_is_valid(term.buf) then
-		local job = vim.b[term.buf].terminal_job_id
-		if job and vim.fn.jobwait({ job }, 0)[1] == -1 then
-			terminal.toggle()
-			return
+local function running(term)
+	if not term or not vim.api.nvim_buf_is_valid(term.buf) then
+		return
+	end
+	local job = vim.b[term.buf].terminal_job_id
+	if job and vim.fn.jobwait({ job }, 0)[1] == -1 then
+		return job
+	end
+end
+
+local function show(task)
+	terminal.id, terminal.cmd, terminal.cwd = task.action, task.cmd, task.cwd
+	terminal.window.title = " " .. task.action .. " "
+	terminal.toggle()
+end
+
+function M.stop()
+	local active = {}
+	for action, term in pairs(terminal.terms) do
+		local job = running(term)
+		if job then
+			table.insert(active, { action = action, job = job })
 		end
-		vim.api.nvim_buf_delete(term.buf, { force = true })
+	end
+	if #active == 0 then
+		return vim.notify("No running tasks")
+	end
+	local function stop(task)
+		if task and running(terminal.terms[task.action]) == task.job then
+			vim.fn.jobstop(task.job)
+		end
+	end
+	if #active == 1 then
+		return stop(active[1])
+	end
+	vim.ui.select(active, {
+		prompt = "Stop task:",
+		format_item = function(task)
+			return task.action
+		end,
+	}, stop)
+end
+
+function M.output()
+	local term = last and terminal.terms[last.action]
+	if not term or not vim.api.nvim_buf_is_valid(term.buf) then
+		return vim.notify("No task output available")
+	end
+	show(last)
+end
+
+function M.run(action)
+	local task = last
+	if action == "last" and not task then
+		return vim.notify("No previous command")
+	end
+	local id = action == "last" and task.action or action
+	local term = terminal.terms[id]
+	if running(term) then
+		terminal.window.title = " " .. id .. " "
+		terminal.toggle({ id = id })
+		return
 	end
 	if vim.bo.modified and vim.bo.buftype == "" then
 		vim.cmd.update()
@@ -81,13 +136,13 @@ function M.run(action)
 		if not cmd then
 			return vim.notify("No " .. action .. " command. Define a Makefile target.", vim.log.levels.WARN)
 		end
-		last = { cmd = cmd, cwd = cwd }
+		task = { action = action, cmd = cmd, cwd = cwd }
 	end
-	if not last then
-		return vim.notify("No previous command")
+	if term and vim.api.nvim_buf_is_valid(term.buf) then
+		vim.api.nvim_buf_delete(term.buf, { force = true })
 	end
-	terminal.cmd, terminal.cwd = last.cmd, last.cwd
-	terminal.toggle()
+	last = task
+	show(task)
 end
 
 return M
