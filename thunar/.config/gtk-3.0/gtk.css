@@ -40,8 +40,62 @@ window.thunar separator {
   background: #362b24;
 }
 
+window.thunar scrollbar,
+window.thunar scrollbar trough,
+window.thunar scrollbar slider {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+window.thunar scrollbar.vertical slider {
+  min-width: 5px;
+  min-height: 32px;
+}
+
+window.thunar scrollbar.horizontal slider {
+  min-width: 32px;
+  min-height: 5px;
+}
+
 window.thunar scrollbar slider {
   background: #5a6b4f;
+}
+
+window.thunar scrollbar slider:hover,
+window.thunar scrollbar slider:active {
+  background: #90a366;
+}
+
+/* Bandas para la vista de detalles: cabecera de 26 px y filas de 31 px. */
+window.thunar .standard-view {
+  background: linear-gradient(to bottom, #120c0a 50%, #1a120f 50%);
+  background-size: 100% 62px;
+  background-position: 0 26px;
+}
+
+window.thunar .standard-view treeview.view:not(:selected):not(:hover) {
+  background: transparent;
+}
+
+window.thunar notebook header,
+window.thunar notebook tabs,
+window.thunar notebook tab,
+window.thunar notebook tab button {
+  background: #201914;
+  border: none;
+  box-shadow: none;
+}
+
+window.thunar notebook tab {
+  padding: 4px 10px;
+  margin: 0;
+}
+
+window.thunar notebook tab button {
+  background: transparent;
 }
 
 window.thunar button:hover,
@@ -51,9 +105,35 @@ window.thunar treeview.view:hover {
   background: #384230;
 }
 
-window.thunar entry:focus,
-window.thunar tab:checked {
+window.thunar entry:focus {
   box-shadow: inset 0 -2px #9c968e;
+}
+
+window.thunar notebook tab:checked {
+  background: #120c0a;
+  box-shadow: inset 0 -3px #90a366;
+}
+
+window.thunar notebook tab:checked label {
+  color: #ffffff;
+}
+
+window.thunar statusbar {
+  background: #120c0a;
+  margin: 0;
+  padding: 3px 10px;
+  border-top: 1px solid #362b24;
+}
+
+window.thunar statusbar label {
+  font-size: 12pt;
+}
+
+/* Rectángulo de selección al arrastrar en las vistas de iconos y lista. */
+window.thunar .standard-view .view.rubberband,
+window.thunar .standard-view rubberband {
+  background: rgba(200, 200, 200, 0.12);
+  border: 1px solid rgba(220, 220, 220, 0.6);
 }
 
 window.thunar .view:selected,
@@ -63,6 +143,12 @@ window.thunar button:checked,
 window.thunar button:checked * {
   background: #90a366;
   color: #120c0a;
+}
+
+window.thunar .sidebar,
+window.thunar .sidebar * {
+  font-family: "Thunar Sidebar", monospace;
+  font-weight: normal;
 }
 
 window.thunar .sidebar treeview.view:hover,
