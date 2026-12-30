@@ -2,9 +2,12 @@
 
 shopt -s histappend checkwinsize globstar
 
-export HISTCONTROL=ignoreboth
-export HISTSIZE=10000
-export HISTFILESIZE=20000
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+
+bind '"\e[A": history-search-backward'
+bind '"\e[B": history-search-forward'
 
 bind 'set completion-ignore-case on'
 bind 'set show-all-if-ambiguous on'
@@ -12,7 +15,8 @@ bind 'set colored-stats on'
 bind 'set colored-completion-prefix on'
 
 export EDITOR=nvim
-export SUDO_EDITOR=nvim
+export VISUAL="$EDITOR"
+export SUDO_EDITOR="$EDITOR"
 
 for dir in "$HOME"/{.cargo/bin,go/bin,.local/bin}; do
   [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$PATH:$dir"
