@@ -1,0 +1,84 @@
+/* Paleta de kitty/theme.conf, limitada a las ventanas de Thunar. */
+window.thunar,
+window.thunar * {
+  font-family: "3270 Nerd Font Mono", monospace;
+  font-size: 16pt;
+  color: #e0d7cb;
+  border-color: #362b24;
+  border-radius: 0;
+  outline-color: #9c968e;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+window.thunar,
+window.thunar notebook,
+window.thunar .view,
+window.thunar entry {
+  background: #120c0a;
+  box-shadow: none;
+}
+
+window.thunar menubar,
+window.thunar menu,
+window.thunar toolbar,
+window.thunar statusbar,
+window.thunar header,
+window.thunar button,
+window.thunar scrollbar,
+window.thunar .sidebar .view {
+  background: #201914;
+  box-shadow: none;
+}
+
+window.thunar toolbar button,
+window.thunar toolbar entry {
+  border-color: transparent;
+}
+
+window.thunar separator {
+  background: #362b24;
+}
+
+window.thunar scrollbar slider {
+  background: #5a6b4f;
+}
+
+window.thunar button:hover,
+window.thunar menuitem:hover,
+window.thunar tab:hover,
+window.thunar treeview.view:hover {
+  background: #384230;
+}
+
+window.thunar entry:focus,
+window.thunar tab:checked {
+  box-shadow: inset 0 -2px #9c968e;
+}
+
+window.thunar .view:selected,
+window.thunar .view:selected *,
+window.thunar selection,
+window.thunar button:checked,
+window.thunar button:checked * {
+  background: #90a366;
+  color: #120c0a;
+}
+
+window.thunar .sidebar treeview.view:hover,
+window.thunar .sidebar treeview.view:hover * {
+  background: #384230;
+  color: #ffffff;
+}
+
+window.thunar .sidebar treeview.view:selected,
+window.thunar .sidebar treeview.view:selected * {
+  background: #5a6b4f;
+  color: #ffffff;
+}
+
+window.thunar :disabled,
+window.thunar :disabled *,
+window.thunar statusbar label {
+  color: #9c968e;
+}

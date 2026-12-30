@@ -28,8 +28,8 @@ commands=(stow nvim starship git zoxide fzf rg fd)
 case ${1:-} in
   --dev) commands+=(go rustc node python3 lua shellcheck gh) ;;
   ""|--links-only)
-    modules+=(fuzzel kitty mako niri)
-    commands+=(fuzzel kitty mako makoctl niri notify-send wpctl) ;;
+    modules+=(fuzzel kitty mako niri thunar)
+    commands+=(fuzzel kitty mako makoctl niri notify-send thunar wpctl) ;;
 esac
 
 echo "Dotfiles health check"
