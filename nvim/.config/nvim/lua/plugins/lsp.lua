@@ -6,7 +6,6 @@ vim.lsp.config["lua_ls"] = {
 		Lua = {
 			diagnostics = {
 				globals = { "vim" },
-				disable = { "undefined-global" },
 			},
 			runtime = {
 				version = "LuaJIT",
@@ -21,4 +20,14 @@ vim.lsp.config["lua_ls"] = {
 	},
 }
 
-vim.lsp.enable({ "lua_ls", "gopls", "biome", "clangd", "html", "vls" })
+vim.lsp.config["asm_lsp"] = {
+	cmd = { "asm-lsp" },
+	filetypes = { "asm", "nasm", "vmasm" },
+	root_markers = { ".asm-lsp.toml", ".git" },
+}
+
+if vim.fn.executable("v") == 0 then
+	vim.lsp.config("vls", { cmd = { "vls" } })
+end
+
+vim.lsp.enable({ "lua_ls", "gopls", "biome", "clangd", "html", "vls", "asm_lsp" })

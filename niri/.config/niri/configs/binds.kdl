@@ -1,15 +1,15 @@
 binds {
     // Applications
-    MOD+RETURN repeat=false {spawn-sh "kitty"; }
-    MOD+SPACE repeat=false {spawn-sh "fuzzel"; }
-    MOD+B repeat=false {spawn-sh "librewolf"; }
-    MOD+P {spawn-sh "kitty --app=id=audio ncpamixer"; }
+    MOD+RETURN repeat=false { spawn "kitty"; }
+    MOD+SPACE repeat=false { spawn "fuzzel"; }
+    MOD+B repeat=false {spawn-sh "if command -v librewolf >/dev/null; then exec librewolf; else exec firefox; fi"; }
+    MOD+P { spawn "kitty" "--app-id=audio" "ncpamixer"; }
 
     // Audio
-    MOD+UP allow-when-locked=true {spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }
-    MOD+DOWN allow-when-locked=true {spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    MOD+LEFT allow-when-locked=true {spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    MOD+RIGHT allow-when-locked=true {spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    MOD+UP allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
+    MOD+DOWN allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
+    MOD+LEFT allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    MOD+RIGHT allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
     // Focus column/windows
     MOD+H { focus-column-left; }
@@ -62,7 +62,6 @@ binds {
     MOD+SHIFT+F { fullscreen-window; }
 
     Print { screenshot; }
-    CTRL+SHIFT+1 { screenshot; }
     CTRL+SHIFT+2 { screenshot-screen; }
     CTRL+SHIFT+3 { screenshot-window; }
 

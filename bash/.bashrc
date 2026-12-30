@@ -1,26 +1,49 @@
-#!/usr/bin/env bash
+[[ $- == *i* ]] || return
+
+shopt -s histappend checkwinsize globstar
 
 export HISTCONTROL=ignoreboth
 export HISTSIZE=10000
 export HISTFILESIZE=20000
 
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'
+bind 'set colored-stats on'
+bind 'set colored-completion-prefix on'
+
 export EDITOR=nvim
 export SUDO_EDITOR=nvim
 
-export PATH=$PATH:$HOME/.cargo/bin
-export PATH=$PATH:$HOME/go/bin
-export PATH=$PATH:$HOME/.local/bin
-
-export PNPM_HOME="$HOME/.local/share/pnpm"
-[[ ":$PATH:" != *":$PNPM_HOME:"* ]] && export PATH="$PNPM_HOME:$PATH"
+for dir in "$HOME"/{.cargo/bin,go/bin,.local/bin}; do
+  [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$PATH:$dir"
+done
+for dir in "$HOME"/{.blood,.opencode,.kilo}/bin; do
+  [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$dir:$PATH"
+done
+unset dir
+export PATH
 
 alias ls='ls --color=auto'
 alias vim='nvim'
 alias vi='nvim'
 alias niri-session='dbus-run-session niri --session'
 
-eval "$(starship init bash)"
-eval "$(zoxide init --cmd cd bash)"
+command -v starship >/dev/null && eval "$(starship init bash)"
+command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd bash)"
 
-# opencode
-export PATH=/home/trobukan/.opencode/bin:$PATH
+_sync_history() {
+  local status=$?
+  # Reload after appending: concurrent shells can shift history -n's offset.
+  if [[ -n ${HISTFILE:-} ]] && history -a && [[ -f $HISTFILE && -s $HISTFILE && -r $HISTFILE ]]; then
+    history -c
+    history -r
+  fi
+  return "$status"
+}
+if [[ ${PROMPT_COMMAND[*]-} != *"_sync_history"* ]]; then
+  PROMPT_COMMAND+=(_sync_history)
+fi
+
+if [[ -r ~/.bashrc.local ]]; then
+  source ~/.bashrc.local
+fi

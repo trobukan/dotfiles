@@ -1,38 +1,102 @@
-## Dotfiles Setup
-These are my personal dotfiles for Void Linux, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+# Dotfiles for Void Linux
 
-Included packages: `bash`, `fuzzel`, `kitty`, `niri`, `nvim`, `starship`.
+Personal Bash, Neovim, Starship, Fuzzel, Kitty and Niri configuration managed with GNU Stow.
 
-## Requirements
-Void Linux with `xbps-install`, `git`, `stow`, and `sudo`. The bootstrap script installs missing base tools.
+## Install
 
-## Installation
-1. Clone this repository into your `$HOME` directory:
+Start with a working Void system, Git and Bash. Run as a regular user. Package installation uses `sudo` and `xbps-install`. The preview and links-only modes require GNU Stow to be installed already.
+
 ```bash
-git clone git@github.com:trobukan/dotfiles.git ~/dotfiles
-```
-2. Change into the dotfiles directory and run the bootstrap script:
-```bash
+git clone https://github.com/trobukan/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+./bootstrap.sh --dry-run
 ./bootstrap.sh
 ```
-The bootstrap script:
-- installs base tools (`git`, `stow`)
-- installs the packages listed in `packages.txt` with `xbps-install`
-- restows every package directory into `$HOME` with `stow --restow`
 
-## Manual Stow usage
-Restow a package after adding or removing files:
+The default installs `base` and `desktop` and links all six modules. The script checks for conflicts before installing profile packages. If Stow itself is missing, a regular install installs it first. Back up conflicting files yourself and rerun the preview. `--dry-run` simulates Stow and prints package commands; it does not resolve dependencies or run sudo.
+
 ```bash
-stow -R <package>
-```
-Remove a package's symlinks from `$HOME`:
-```bash
-stow -D <package>
+./bootstrap.sh --dotfiles-only                      # link all modules, skip XBPS
+./bootstrap.sh --profile base                      # terminal environment only
+./bootstrap.sh --profile desktop --profile dev     # desktop and development
+./bootstrap.sh --profile desktop --profile gaming --dry-run
 ```
 
-## Updating the package list
-`packages.txt` contains manually installed XBPS packages without version numbers. Regenerate it with:
+Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty and Niri links. Existing links for unselected modules are left alone.
+
+| Profile | Contents |
+| --- | --- |
+| `base` | Bash, Neovim, Starship and CLI tools |
+| `desktop` | Niri, Kitty, Fuzzel, Firefox, fonts and audio |
+| `dev` | Compilers, language tools, Docker and PostgreSQL |
+| `optional` | Creative applications, extra utilities, editors and JDKs |
+| `gaming` | Steam, Prism Launcher and 32-bit libraries |
+| `nvidia` | Proprietary NVIDIA driver and 32-bit libraries |
+
+`gaming` and `nvidia` enable nonfree and multilib repositories before installing packages. Use them only on compatible x86_64 glibc systems. Review `packages/*.txt` before installing. Keep one package per line; comments start with `#`. Removing a line never uninstalls software. Configure boot, storage, system services and hardware separately. Discord and LibreWolf require separate installation on this setup.
+
+## Local settings
+
+- Bash reads `~/.bashrc.local` for machine-specific overrides. Interactive shells share history at each prompt. Tab completion ignores case and highlights matches.
+- Starship shows the current Git branch and working tree status.
+- Niri uses `~/wallpapers/default.png` when available. `Mod+B` prefers LibreWolf and falls back to Firefox. Use `Print` for interactive screenshots.
+- Kitty loads its palette from `theme.conf` and Nerd Font mappings from `symbolmap.conf`.
+- Neovim installs plugins with MiniDeps on first launch. Run `:InstallTools` to install missing servers, formatters, Delve and CodeLLDB with Mason. Check `:Mason` and `:ConformInfo` for details. Some installers require the Go or Node.js toolchains from `dev`. `asmfmt` runs only on `.s` files inside Go modules.
+
+## Neovim
+
+Press **Space** and pause for the shortcut menu. The pairs below follow Space.
+
+| Keys | Actions, in order |
+| --- | --- |
+| `ff` `fg` `fw` `fb` | Files, live grep, word under cursor, buffers |
+| `fr` `fd` `fs` `fk` | Recent files, diagnostics, document symbols, keymaps |
+| `gg` `gd` `gb` `gl` | LazyGit, diff overlay, blame, commits |
+| `gs` `gr` | Stage or reset the current hunk. Navigate with `[h` and `]h`. |
+| `ca` `cr` `cf` `ci` `cw` | Code actions, rename, format, inlay hints, trim trailing spaces |
+| `rr` `rf` `rt` `rb` `rl` | Run, run file, test, build, repeat last command |
+| `rs` `ro` | Stop a task, reopen the last task's output |
+| `ss` `sr` `sl` | Save, restore or list sessions (keyed by working directory) |
+| `du` `dt` | Toggle debug panels, stop debugging |
+| `bd` | Close buffer while keeping the window layout |
+| `bb` `bn` `bp` | Alternate, next and previous buffers |
+| `bo` | Close other saved buffers, retaining modified and special buffers |
+| `bv` `bh` | Pick a buffer and press Enter to open it in a vertical or horizontal split |
+
+Use `Alt+h/j/k/l` to move lines or selections, `sa`/`sd`/`sr` to add/delete/replace surroundings, and `Ctrl+/` to toggle the terminal or hide the active floating task. With an attached language server, use `gd`, `gD`, `gi`, `grr` and `K` for definitions, declarations, implementations, references and hover.
+
+The runner saves the current file before starting a task. Explicit `run`, `test` and `build` Makefile targets take priority; build falls back to the default Make target. Otherwise it uses Go, Cargo, Python, Lua or a single-file compiler for C, C++, Rust or `.s`/`.S`. For NASM and custom build systems, provide Make targets.
+
+Each action has its own terminal per Neovim instance. Start a server with `Space rr`, hide it with `Ctrl+/`, then run tests with `Space rt`. Repeating an active action reopens its terminal. `Space rs` stops the only active task or lets you choose when several are running. `Space ro` shows the last command's output while its terminal buffer exists; hide it with `Ctrl+/` to keep it available.
+
+Debug with `F5` (start/continue), `F9` (breakpoint), `F10` (over), `F11` (into) and `Shift+F11` (out). Go offers package and test launches. For C, C++ or Rust, build with debug symbols and select the executable when prompted.
+
+## Kitty
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl+Shift+Enter` / `Ctrl+Shift+-` | Split right / below in the current directory |
+| `Ctrl+Alt+h/j/k/l` | Focus a neighboring pane |
+| `Ctrl+Shift+Z` | Toggle a maximized pane |
+| `Ctrl+Shift+H` | Open history in Neovim (`/` to search, `q` to close) |
+| `Ctrl+Shift+Up/Down` | Previous / next prompt |
+| `Ctrl+Shift+U` | Select a URL to open |
+| `Ctrl+Shift+P` then `f` / `l` | Paste a path / line |
+| `Ctrl+Alt+-` / `Ctrl+Alt+U` | Decrease font size / enter Unicode |
+
+Run from a project directory. The first layout opens Neovim, two shells and LazyGit. The Go layout immediately runs project code and tests, so use it only in trusted projects.
+
 ```bash
-xbps-query -m | while IFS= read -r pkg; do xbps-uhelper getpkgname "$pkg"; done | sort -u > packages.txt
+kitty --session ~/.config/kitty/sessions/project.conf
+kitty --session ~/.config/kitty/sessions/go.conf
+```
+
+## Maintain links
+
+From the repository root:
+
+```bash
+stow -nRv -t "$HOME" nvim  # preview
+stow -R -t "$HOME" nvim   # restow
+stow -D -t "$HOME" nvim   # unlink
 ```

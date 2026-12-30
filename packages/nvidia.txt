@@ -1,0 +1,2 @@
+nvidia
+nvidia-libs-32bit
