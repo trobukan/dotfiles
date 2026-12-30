@@ -35,6 +35,14 @@ Providing any profile replaces the default selection. Every selection includes `
 
 `gaming` and `nvidia` enable nonfree and multilib repositories before installing packages. Use them only on compatible x86_64 glibc systems. Review `packages/*.txt` before installing. Keep one package per line; comments start with `#`. Removing a line never uninstalls software. Configure boot, storage, system services and hardware separately. Discord and LibreWolf require separate installation on this setup.
 
+## Health checks
+
+Run `./doctor.sh` after installation. It checks commands, Bash syntax, Niri configuration and the installed files for every Stow module. Session services, the font and the optional wallpaper produce warnings. A missing command, invalid configuration or mismatched file returns a nonzero exit code. The checks do not repair files or install packages.
+
+Use `./doctor.sh --base` for a terminal-only installation or `./doctor.sh --links-only` to check all desktop and base links without a running session.
+
+GitHub Actions runs `bash ci/check.sh` on pushes and pull requests. Run it locally on Linux with Git, ShellCheck, Python 3.11+, Lua (`luac`) and GNU Stow. It checks tracked shell, Lua and TOML files, flags personal home paths, previews the bootstrap profiles and applies the links twice in a temporary home. It does not install Void packages or start a desktop session.
+
 ## Local settings
 
 - Bash reads `~/.bashrc.local` for machine-specific overrides. Interactive shells share history at each prompt. Tab completion ignores case and highlights matches.
