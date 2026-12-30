@@ -6,6 +6,11 @@ export HISTCONTROL=ignoreboth
 export HISTSIZE=10000
 export HISTFILESIZE=20000
 
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'
+bind 'set colored-stats on'
+bind 'set colored-completion-prefix on'
+
 export EDITOR=nvim
 export SUDO_EDITOR=nvim
 
@@ -25,6 +30,19 @@ alias niri-session='dbus-run-session niri --session'
 
 command -v starship >/dev/null && eval "$(starship init bash)"
 command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd bash)"
+
+_sync_history() {
+  local status=$?
+  # Reload after appending: concurrent shells can shift history -n's offset.
+  if [[ -n ${HISTFILE:-} ]] && history -a && [[ -f $HISTFILE && -s $HISTFILE && -r $HISTFILE ]]; then
+    history -c
+    history -r
+  fi
+  return "$status"
+}
+if [[ ${PROMPT_COMMAND[*]-} != *"_sync_history"* ]]; then
+  PROMPT_COMMAND+=(_sync_history)
+fi
 
 if [[ -r ~/.bashrc.local ]]; then
   source ~/.bashrc.local
