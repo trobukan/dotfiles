@@ -23,10 +23,19 @@ check() {
   fi
 }
 
+check_kitty_config() {
+  local output
+  if ! output=$(kitty +runpy 'from kitty.config import load_config; load_config("kitty/.config/kitty/kitty.conf")' 2>&1) ||
+     [[ $output == *"Ignoring unknown config key"* || $output == *"Could not find included config file:"* ]]; then
+    printf '       %s\n' "$output" >&3
+    return 1
+  fi
+}
+
 modules=(bash git nvim starship)
 commands=(stow nvim starship git zoxide fzf rg fd)
 case ${1:-} in
-  --dev) commands+=(go rustc node python3 lua shellcheck gh) ;;
+  --dev) commands+=(go rustc node python3 lua shellcheck gh stylua) ;;
   ""|--links-only)
     modules+=(fuzzel kitty librewolf mako niri thunar)
     commands+=(fuzzel kitty mako makoctl niri notify-send thunar wpctl) ;;
@@ -41,12 +50,16 @@ if [[ ${1:-} != --links-only ]]; then
   check error "Bootstrap syntax" bash -n bootstrap.sh
   if [[ $# == 0 ]]; then
     check error "Niri config (run niri validate for details)" niri validate -c niri/.config/niri/config.kdl
+    check error "Fuzzel config" fuzzel --config=fuzzel/.config/fuzzel/fuzzel.ini --check-config
+    check error "Kitty config" check_kitty_config 3>&1
     check warn "3270 Nerd Font Mono" grep -Fq '3270 Nerd Font Mono' <<<"$(fc-match -f '%{family}' '3270 Nerd Font Mono' 2>/dev/null || :)"
     check warn "PipeWire connection" timeout 3 pw-cli info 0
     check warn "WirePlumber" pgrep -u "$UID" -x wireplumber
     check warn "Default audio output" timeout 3 wpctl get-volume @DEFAULT_AUDIO_SINK@
     check warn "Mako session" timeout 3 makoctl mode
     check warn "Optional wallpaper" test -r "$HOME/wallpapers/default.png"
+  elif [[ $1 == --dev ]]; then
+    check error "Lua formatting" stylua --check nvim/.config/nvim
   fi
 fi
 

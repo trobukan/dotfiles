@@ -3,17 +3,20 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
-  echo "Usage: ./bootstrap.sh [--dry-run] [--dotfiles-only | --profile NAME ...]"
+  echo "Usage: ./bootstrap.sh [--dry-run] [--dotfiles-only]"
+  echo "       ./bootstrap.sh [--dry-run] [--unlink] [--profile NAME ...]"
   echo "Profiles: base, desktop (default), dev, optional, gaming, nvidia"
 }
 
 dry_run=false
 links_only=false
+unlink=false
 profiles=()
 while (($#)); do
   case $1 in
     --dry-run) dry_run=true ;;
     --dotfiles-only) links_only=true ;;
+    --unlink) unlink=true ;;
     --profile)
       case ${2:-} in
         base|desktop|dev|optional|gaming|nvidia) profiles+=("$2"); shift ;;
@@ -25,6 +28,10 @@ while (($#)); do
   shift
 done
 
+if $links_only && $unlink; then
+  usage >&2
+  exit 2
+fi
 if $links_only && ((${#profiles[@]})); then
   usage >&2
   exit 2
@@ -36,6 +43,7 @@ fi
 
 modules=(bash git nvim starship)
 files=(packages/base.txt)
+packages=()
 repos=()
 if $links_only || ((${#profiles[@]} == 0)); then
   profiles=(desktop)
@@ -53,12 +61,18 @@ done
 install_packages() {
   if $dry_run; then
     printf 'sudo xbps-install -Sy %s\n' "$*"
-  else
-    sudo xbps-install -Sy "$@"
+    return
   fi
+  local package
+  local -a missing=()
+  for package in "$@"; do
+    xbps-query "$package" >/dev/null 2>&1 || missing+=("$package")
+  done
+  ((${#missing[@]})) || return 0
+  sudo xbps-install -Sy "${missing[@]}"
 }
 
-if ! $links_only; then
+if ! $links_only && ! $unlink; then
   for file in "${files[@]}"; do
     [[ -s $file ]] || { echo "Missing or empty: $file" >&2; exit 1; }
   done
@@ -66,15 +80,73 @@ if ! $links_only; then
 fi
 
 if ! command -v stow >/dev/null; then
-  if $links_only || $dry_run; then
-    echo "Install GNU Stow to check symlink conflicts." >&2
+  if $links_only || $unlink || $dry_run; then
+    echo "Install GNU Stow to check or remove symlinks." >&2
     exit 1
   fi
   install_packages stow
 fi
 
+remove_librewolf_css_links() {
+  local profile css source_css target_css
+  for profile in "$HOME"/.config/librewolf/librewolf/*; do
+    [[ -d $profile ]] || continue
+    for css in userChrome.css userContent.css; do
+      source_css="$HOME/.config/librewolf/olive/$css"
+      target_css="$profile/chrome/$css"
+      # Compara el destino exacto que instala el script, incluso si ya no existe.
+      [[ -L $target_css && $(readlink -- "$target_css") == "$source_css" ]] || continue
+      if $dry_run; then
+        printf 'UNLINK: %s\n' "$target_css"
+      else
+        rm -- "$target_css"
+      fi
+    done
+  done
+}
+
+if $unlink; then
+  delete_links=(stow --delete --target="$HOME" "${modules[@]}")
+  if $dry_run; then
+    delete_links+=(--simulate --verbose)
+  fi
+  "${delete_links[@]}"
+  if [[ " ${modules[*]} " == *" librewolf "* ]]; then
+    remove_librewolf_css_links
+  fi
+  exit 0
+fi
+
 links=(stow --restow --target="$HOME" "${modules[@]}")
-"${links[@]}" --simulate --verbose
+if ! sim_output=$("${links[@]}" --simulate --verbose 2>&1); then
+  printf '%s\n' "$sim_output" >&2
+  exit 1
+fi
+
+# Un restow sin cambios solo muestra desenlaces y enlaces revertidos.
+links_changed=false
+unlinks=0 reverts=0
+while IFS= read -r line; do
+  [[ -z $line ]] && continue
+  if [[ $line == 'WARNING: in simulation mode so not modifying filesystem.' ]]; then
+    continue
+  fi
+  case $line in
+    'UNLINK: '*) unlinks=$((unlinks+1)) ;;
+    'LINK: '*'(reverts previous action)') reverts=$((reverts+1)) ;;
+    *) links_changed=true ;;
+  esac
+done <<<"$sim_output"
+if ((unlinks != reverts)); then
+  links_changed=true
+fi
+if $links_changed; then
+  while IFS= read -r line; do
+    [[ -z $line || $line == 'WARNING: in simulation mode so not modifying filesystem.' ]] && continue
+    printf '%s\n' "$line"
+  done <<<"$sim_output"
+fi
+
 if ! $links_only; then
   if ((${#repos[@]})); then
     install_packages "${repos[@]}"
@@ -89,7 +161,9 @@ if ! $dry_run; then
   if [[ " ${modules[*]} " == *" librewolf "* ]]; then
     mkdir -p "$HOME/.config/librewolf" "$HOME/.librewolf/managed-storage"
   fi
-  "${links[@]}"
+  if $links_changed; then
+    "${links[@]}"
+  fi
   if [[ " ${modules[*]} " == *" librewolf "* ]]; then
     # Solo enlazar estilos en perfiles con Sidebery; conservar archivos propios.
     for profile in "$HOME"/.config/librewolf/librewolf/*; do

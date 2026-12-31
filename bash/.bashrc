@@ -21,9 +21,6 @@ export SUDO_EDITOR="$EDITOR"
 for dir in "$HOME"/{.cargo/bin,go/bin,.local/bin}; do
   [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$PATH:$dir"
 done
-for dir in "$HOME"/{.blood,.opencode,.kilo}/bin; do
-  [[ -d $dir && :$PATH: != *":$dir:"* ]] && PATH="$dir:$PATH"
-done
 unset dir
 export PATH
 
@@ -36,12 +33,19 @@ command -v starship >/dev/null && eval "$(starship init bash)"
 command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd bash)"
 command -v fzf >/dev/null && eval "$(fzf --bash)"
 
+_hist_stamp=
 _sync_history() {
-  local status=$?
-  # Reload after appending: concurrent shells can shift history -n's offset.
-  if [[ -n ${HISTFILE:-} ]] && history -a && [[ -f $HISTFILE && -s $HISTFILE && -r $HISTFILE ]]; then
-    history -c
-    history -r
+  local status=$? stamp previous_stamp=$_hist_stamp
+  # Reload after appending only when another shell changed the history file.
+  if [[ -n ${HISTFILE:-} ]]; then
+    stamp=$(stat -c '%d:%i:%s:%y' -- "$HISTFILE" 2>/dev/null || :)
+    if history -a; then
+      _hist_stamp=$(stat -c '%d:%i:%s:%y' -- "$HISTFILE" 2>/dev/null || :)
+      if [[ -n $stamp && $stamp != "$previous_stamp" && -r $HISTFILE ]]; then
+        history -c
+        history -r
+      fi
+    fi
   fi
   return "$status"
 }

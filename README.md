@@ -13,16 +13,19 @@ cd ~/dotfiles
 ./bootstrap.sh
 ```
 
-The default installs `base` and `desktop` and links all modules. The script checks for conflicts before installing profile packages. If Stow itself is missing, a regular install installs it first. Back up conflicting files yourself and rerun the preview. `--dry-run` simulates Stow and prints package commands; it does not resolve dependencies or run sudo.
+The default installs `base` and `desktop` and links all modules. The script checks for conflicts before installing profile packages. If Stow itself is missing, a regular install installs it first. Before calling `sudo`, it skips packages that are already installed. Stow folds package folders where possible, so new files added inside them belong to this repository. Shared directories such as `~/.config/gtk-3.0` and `~/.librewolf/managed-storage` are kept real by creating them first. Back up conflicting files yourself and rerun the preview. `--dry-run` simulates Stow and prints package commands; it does not resolve dependencies or run sudo.
 
 ```bash
 ./bootstrap.sh --dotfiles-only                      # link all modules, skip XBPS
+./bootstrap.sh --unlink                             # remove links and LibreWolf CSS symlinks
 ./bootstrap.sh --profile base                      # terminal environment only
 ./bootstrap.sh --profile desktop --profile dev     # desktop and development
 ./bootstrap.sh --profile desktop --profile gaming --dry-run
 ```
 
 Providing any profile replaces the default selection. Every selection includes `base`. Only `desktop` adds the Fuzzel, Kitty, LibreWolf, Mako, Niri and Thunar links. Existing links for unselected modules are left alone.
+
+`--unlink` removes the links managed by Stow and any LibreWolf profile CSS symlinks with the exact absolute destination used by the installer. It keeps packages, profile data, custom CSS files and symlinks with other destinations (including relative ones). Combine it with `--profile base` or `--profile desktop` to limit which modules are unlinked; other links are left alone. `--unlink --dry-run` previews both Stow and LibreWolf profile links.
 
 The `thunar` module installs the Olive theme for GTK 3 and GTK 4 applications, including file choosers. Both versions import `~/.config/gtk-3.0/olive.css`. Thunar keeps its own 16 pt layout; other GTK windows use 14 pt. Back up and reconcile any existing `gtk.css` files or GTK 3 `settings.ini` before running Stow.
 
@@ -57,15 +60,15 @@ The layout hides the native tabs in favor of Sidebery. It highlights unread tabs
 
 ## Health checks
 
-Run `./doctor.sh` after installation. It checks commands, Bash syntax, Niri configuration and the installed files for every Stow module. Session services, the font and the optional wallpaper produce warnings. A missing command, invalid configuration or mismatched file returns a nonzero exit code. The checks do not repair files or install packages.
+Run `./doctor.sh` after installation. It checks commands, Bash syntax, Niri, Fuzzel and Kitty configuration and the installed files for every Stow module. Session services, the font and the optional wallpaper produce warnings. A missing command, invalid configuration or mismatched file returns a nonzero exit code. The checks do not repair files or install packages.
 
-Use `./doctor.sh --base` for a terminal-only installation. `./doctor.sh --dev` adds Go, Rust, Node.js, Python, Lua, ShellCheck and GitHub CLI checks to the base checks without requiring a desktop. Use `./doctor.sh --links-only` to check all desktop and base links without a running session.
+Use `./doctor.sh --base` for a terminal-only installation. `./doctor.sh --dev` adds Go, Rust, Node.js, Python, Lua, ShellCheck, GitHub CLI and StyLua formatting checks to the base checks without requiring a desktop. Use `./doctor.sh --links-only` to check all desktop and base links without a running session or configuration validation.
 
-GitHub Actions runs `bash ci/check.sh` on pushes and pull requests. Run it locally on Linux with Git, ShellCheck, Python 3.11+, Lua (`luac`) and GNU Stow. It checks tracked shell, Lua and TOML files, flags personal home paths, previews the bootstrap profiles and applies the links twice in a temporary home. It does not install Void packages or start a desktop session.
+GitHub Actions runs `bash ci/check.sh` on pushes and pull requests. Run it locally on Linux with Git, ShellCheck, Python 3.11+, Lua (`luac`) and GNU Stow. It checks tracked shell, Lua and TOML files, flags personal home paths, previews the bootstrap profiles, applies and removes links in a temporary home, and tests package filtering with fake XBPS tools. It does not install Void packages or start a desktop session.
 
 ## Local settings
 
-- Bash reads `~/.bashrc.local` for machine-specific overrides. Interactive shells share history at each prompt. Tab completion ignores case and highlights matches.
+- Bash reads `~/.bashrc.local` for machine-specific overrides, such as tool-specific `bin` directories, and reloads shared history only when another shell changed it. Tab completion ignores case and highlights matches.
 - Fzf provides `Ctrl+R` for history, `Ctrl+T` to insert paths and `Alt+C` to change directories.
 - Git loads shared defaults from `~/.config/git/config`, including fast-forward-only pulls and automatic upstream setup on push. Keep your identity and personal overrides in `~/.gitconfig.local` or an existing `~/.gitconfig`. On a fresh installation, use `git config --file ~/.gitconfig.local user.name "Your Name"` and set `user.email` the same way to keep personal data out of the tracked file.
 - Starship shows the Git branch, working tree status, durations from 3 seconds and nonzero exit codes.
